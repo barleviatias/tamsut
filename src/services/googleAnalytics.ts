@@ -47,7 +47,8 @@ export const trackEvent = (
 	}
 };
 
-// Track conversions using GTM dataLayer
+// Track conversions using GTM dataLayer.
+// page_path tells which page or article brought the lead (useful for Google Ads).
 export const trackConversion = (
 	conversionLabel: string,
 	value?: number,
@@ -59,8 +60,27 @@ export const trackConversion = (
 			conversion_label: conversionLabel,
 			value: value,
 			currency: currency,
+			page_path: window.location.pathname,
 		});
 	}
+};
+
+/**
+ * One listener for the whole site: every click on a phone, WhatsApp or email
+ * link is tracked once, including links added later, so no button is missed.
+ * Pushes `contact_attempt` and `conversion` events to the GTM dataLayer.
+ */
+export const installContactClickTracking = () => {
+	if (typeof document === 'undefined') return () => {};
+	const onClick = (e: MouseEvent) => {
+		const link = (e.target as Element | null)?.closest?.('a');
+		const href = link?.getAttribute('href') ?? '';
+		if (href.startsWith('tel:')) trackPhoneCall();
+		else if (/wa\.link|wa\.me|whatsapp\.com/i.test(href)) trackWhatsAppClick();
+		else if (href.startsWith('mailto:')) trackEmailClick();
+	};
+	document.addEventListener('click', onClick, true);
+	return () => document.removeEventListener('click', onClick, true);
 };
 
 // Track form submissions
@@ -79,6 +99,7 @@ export const trackContactAttempt = (
 		event_category: 'conversion',
 		event_label: method,
 		value: 1,
+		page_path: typeof window !== 'undefined' ? window.location.pathname : undefined,
 	});
 };
 

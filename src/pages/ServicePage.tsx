@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import NotFoundPage from './NotFoundPage';
 import { CheckCircle, ChevronDown, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import SEO from '../components/SEO';
+import GoogleReviewsStrip from '../components/GoogleReviewsStrip';
+import AuthorCard from '../components/AuthorCard';
 import { serviceIcons } from '../components/serviceIcons';
 import { business } from '../config/business';
 import { categoryNames, getService } from '../content/services';
@@ -12,14 +14,12 @@ import {
 	officeSchema,
 	serviceSchema,
 } from '../content/schema';
-import { trackPhoneCall, trackWhatsAppClick } from '../services/googleAnalytics';
 
 export function CallButtons({ dark = false }: { dark?: boolean }) {
 	return (
 		<div className="flex flex-col sm:flex-row gap-4">
 			<a
 				href={business.phoneHref}
-				onClick={() => trackPhoneCall()}
 				className="inline-flex items-center justify-center gap-3 bg-[#C68A3B] text-white px-8 py-4 rounded-lg text-xl font-bold hover:bg-[#B07A2A] transition-colors shadow-lg">
 				<Phone className="w-6 h-6" aria-hidden="true" />
 				<span>
@@ -30,7 +30,6 @@ export function CallButtons({ dark = false }: { dark?: boolean }) {
 				href={business.whatsappLink}
 				target="_blank"
 				rel="noopener noreferrer"
-				onClick={() => trackWhatsAppClick()}
 				className={`inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg text-xl font-bold transition-colors border-2 ${
 					dark
 						? 'border-white text-white hover:bg-white hover:text-[#23494E]'
@@ -245,6 +244,10 @@ export default function ServicePage() {
 						</p>
 					</div>
 				</section>
+
+				<AuthorCard />
+
+				<GoogleReviewsStrip />
 
 				{/* FAQ */}
 				<section aria-labelledby="faq">

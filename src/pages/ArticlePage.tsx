@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { BookOpen, CheckCircle, ChevronDown, Star } from 'lucide-react';
 import NotFoundPage from './NotFoundPage';
 import SEO from '../components/SEO';
+import GoogleReviewsStrip from '../components/GoogleReviewsStrip';
+import AuthorCard from '../components/AuthorCard';
 import { CallButtons } from './ServicePage';
 import { business } from '../config/business';
 import { getService } from '../content/services';
@@ -139,6 +141,11 @@ export default function ArticlePage() {
 						{business.googleRating} בגוגל ({business.googleReviewCount} ביקורות)
 					</a>
 				</section>
+
+				<div className="mb-14 space-y-14">
+					<AuthorCard />
+					<GoogleReviewsStrip />
+				</div>
 
 				{article.faq.length > 0 && (
 					<section aria-labelledby="faq" className="mb-14">

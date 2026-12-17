@@ -16,6 +16,9 @@ export const business = {
 	googleRating: '5.0',
 	googleReviewCount: 44,
 	hours: 'זמין 24/7, כל ימות השבוע',
+	/** Short intro video of Tomer (e.g. '/assets/video/intro.mp4'). Empty = video block hidden. */
+	introVideo: '',
+	introVideoPoster: '/assets/images/tomer.jpg',
 	city: 'יקנעם',
 	region: 'יקנעם, חיפה והצפון, בפריסה ארצית',
 	areaServed: [

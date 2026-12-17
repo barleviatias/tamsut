@@ -7,7 +7,7 @@ import ContactForm from './ContactForm';
 import FloatingWhatsAppButton from './FloatingWhatsAppButton';
 import MobileCallBar from './MobileCallBar';
 import AccessibilityMenu from './AccessibilityMenu';
-import { trackPageView } from '../services/googleAnalytics';
+import { installContactClickTracking, trackPageView } from '../services/googleAnalytics';
 
 function ScrollManager() {
 	const { pathname, hash } = useLocation();
@@ -33,6 +33,9 @@ function ScrollManager() {
 		}
 		trackPageView(pathname);
 	}, [pathname]);
+
+	// Count every call / WhatsApp / email click on the site as a lead.
+	useEffect(() => installContactClickTracking(), []);
 
 	return null;
 }
