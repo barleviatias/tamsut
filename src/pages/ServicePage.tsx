@@ -19,6 +19,8 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { HeadingIcon } from '../components/HeadingIcon';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { CaseStories } from '../components/CaseStories';
+import { serviceCases } from '../content/cases';
 import SEO from '../components/SEO';
 import GoogleReviewsStrip from '../components/GoogleReviewsStrip';
 import AuthorCard from '../components/AuthorCard';
@@ -270,6 +272,8 @@ export default function ServicePage() {
 						</p>
 					</div>
 				</section>
+
+				<CaseStories cases={serviceCases[service.slug]} />
 
 				<AuthorCard />
 

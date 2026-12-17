@@ -3,6 +3,8 @@ import { BookOpen, CheckCircle, ChevronDown, Star } from 'lucide-react';
 import NotFoundPage from './NotFoundPage';
 import SEO from '../components/SEO';
 import { HeadingIcon, iconForHeading } from '../components/HeadingIcon';
+import { CaseStories } from '../components/CaseStories';
+import { articleCases } from '../content/cases';
 import { serviceIcons } from '../components/serviceIcons';
 import GoogleReviewsStrip from '../components/GoogleReviewsStrip';
 import AuthorCard from '../components/AuthorCard';
@@ -189,6 +191,10 @@ export default function ArticlePage() {
 							)}
 						</section>
 					))}
+				</div>
+
+				<div className="mt-14">
+					<CaseStories cases={articleCases[article.slug]} />
 				</div>
 
 				<section className="bg-[#23494E] text-white rounded-2xl p-8 md:p-10 text-center my-14">
