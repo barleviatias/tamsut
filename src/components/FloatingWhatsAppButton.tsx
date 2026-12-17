@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { motion } from 'framer-motion';
 import { siteText } from '../config';
 
@@ -17,7 +17,7 @@ export default function FloatingWhatsAppButton() {
 			transition={{ duration: 0.5, delay: 1 }}
 			whileHover={{ scale: 1.1, x: -5 }}>
 			<div className="bg-green-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-shadow">
-				<MessageCircle size={34} />
+				<WhatsAppIcon className="w-9 h-9" />
 			</div>
 		</motion.a>
 	);

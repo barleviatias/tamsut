@@ -1,4 +1,5 @@
-import { MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { business } from '../config/business';
 
 // Always-visible call and WhatsApp buttons on phones.
@@ -16,7 +17,7 @@ export default function MobileCallBar() {
 				target="_blank"
 				rel="noopener noreferrer"
 				className="flex items-center justify-center gap-2 bg-[#25D366] text-white py-4 text-lg font-bold">
-				<MessageCircle className="w-6 h-6" aria-hidden="true" />
+				<WhatsAppIcon className="w-6 h-6" />
 				וואטסאפ
 			</a>
 		</div>

@@ -120,10 +120,10 @@ function Header() {
 					<div className="flex items-center gap-2 sm:gap-3">
 						<a
 							href={business.phoneHref}
-							className="hidden xl:inline-flex items-center gap-2 whitespace-nowrap border border-white/40 text-white px-4 py-2.5 rounded-lg hover:border-[#C68A3B] hover:text-[#C68A3B] transition-colors"
+							className="hidden xl:inline-flex items-center gap-2 whitespace-nowrap border border-white/40 text-white px-4 py-2.5 rounded-full hover:border-[#C68A3B] hover:text-[#C68A3B] transition-colors"
 							aria-label={`התקשרו עכשיו ${business.phoneDisplay}`}>
 							<Phone className="w-5 h-5" aria-hidden="true" />
-							<span dir="ltr">{business.phoneDisplay}</span>
+							התקשרו
 						</a>
 						<a
 							href="#contact"
@@ -198,7 +198,7 @@ function Header() {
 							href={business.phoneHref}
 							className="mt-8 flex items-center justify-center gap-3 bg-[#C68A3B] rounded-lg py-4 font-bold">
 							<Phone className="w-6 h-6" aria-hidden="true" />
-							התקשרו עכשיו <span dir="ltr">{business.phoneDisplay}</span>
+							התקשרו עכשיו
 						</a>
 					</nav>
 				</div>

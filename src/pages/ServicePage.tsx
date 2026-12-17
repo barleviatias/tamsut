@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { HeadingIcon } from '../components/HeadingIcon';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import SEO from '../components/SEO';
 import GoogleReviewsStrip from '../components/GoogleReviewsStrip';
 import AuthorCard from '../components/AuthorCard';
@@ -34,26 +35,24 @@ import {
 
 export function CallButtons({ dark = false }: { dark?: boolean }) {
 	return (
-		<div className="flex flex-col sm:flex-row gap-4">
+		<div className="flex flex-row gap-3 sm:gap-4">
 			<a
 				href={business.phoneHref}
-				className="inline-flex items-center justify-center gap-3 bg-[#C68A3B] text-white px-8 py-4 rounded-lg text-xl font-bold hover:bg-[#B07A2A] transition-colors shadow-lg">
-				<Phone className="w-6 h-6" aria-hidden="true" />
-				<span>
-					התקשרו: <span dir="ltr">{business.phoneDisplay}</span>
-				</span>
+				aria-label={`התקשרו לעו"ד תומר תמסות, ${business.phoneDisplay}`}
+				className="flex-1 sm:flex-none sm:min-w-[11rem] inline-flex items-center justify-center gap-2.5 bg-[#C68A3B] text-white px-5 sm:px-7 py-3.5 rounded-full text-lg sm:text-xl font-bold hover:bg-[#B07A2A] hover:-translate-y-0.5 transition-all shadow-lg">
+				<Phone className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+				התקשרו
 			</a>
 			<a
 				href={business.whatsappLink}
 				target="_blank"
 				rel="noopener noreferrer"
-				className={`inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg text-xl font-bold transition-colors border-2 ${
-					dark
-						? 'border-white text-white hover:bg-white hover:text-[#23494E]'
-						: 'border-[#23494E] text-[#23494E] hover:bg-[#23494E] hover:text-white'
+				aria-label="שליחת הודעה בוואטסאפ"
+				className={`flex-1 sm:flex-none sm:min-w-[11rem] inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-3.5 rounded-full text-lg sm:text-xl font-bold hover:-translate-y-0.5 transition-all shadow-lg ${
+					dark ? 'bg-white text-[#23494E] hover:bg-gray-100' : 'bg-[#23494E] text-white hover:bg-[#1a3739]'
 				}`}>
-				<MessageCircle className="w-6 h-6" aria-hidden="true" />
-				כתבו לי בוואטסאפ
+				<WhatsAppIcon className={`w-5 h-5 sm:w-6 sm:h-6 ${dark ? 'text-[#25D366]' : 'text-[#25D366]'}`} />
+				וואטסאפ
 			</a>
 		</div>
 	);
@@ -267,11 +266,7 @@ export default function ServicePage() {
 						</h2>
 						<p className="text-lg text-gray-800 leading-relaxed">
 							עורך דין {service.localPhrase ?? service.navTitle} בפריסה ארצית, בכל בתי המשפט
-							והוועדות. זמין 24/7 בטלפון{' '}
-							<a href={business.phoneHref} className="font-bold text-[#23494E] underline" dir="ltr">
-								{business.phoneDisplay}
-							</a>
-							.
+							והוועדות. זמין 24/7 בטלפון ובוואטסאפ, כל ימות השבוע.
 						</p>
 					</div>
 				</section>
