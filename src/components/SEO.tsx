@@ -9,6 +9,9 @@ interface SEOProps {
 	keywords?: string;
 	path?: string;
 	image?: string;
+	/** What WhatsApp, Facebook etc. show when the link is shared; defaults to title/description. */
+	shareTitle?: string;
+	shareDescription?: string;
 	type?: string;
 	jsonLd?: object[];
 	article?: { published: string; modified?: string; section?: string };
@@ -19,7 +22,9 @@ const SEO: React.FC<SEOProps> = ({
 	description = siteText.meta.description,
 	keywords = siteText.meta.keywords,
 	path = '/',
-	image = `${SITE_URL}/linkImg.jpeg`,
+	image = `${SITE_URL}/og-tomer.jpg`,
+	shareTitle,
+	shareDescription,
 	type = 'website',
 	jsonLd = [],
 	article,
@@ -41,17 +46,18 @@ const SEO: React.FC<SEOProps> = ({
 
 			<meta property="og:type" content={type} />
 			<meta property="og:url" content={url} />
-			<meta property="og:title" content={title} />
-			<meta property="og:description" content={description} />
+			<meta property="og:title" content={shareTitle ?? title} />
+			<meta property="og:description" content={shareDescription ?? description} />
 			<meta property="og:image" content={image} />
-			<meta property="og:image:width" content="1080" />
-			<meta property="og:image:height" content="1080" />
+			<meta property="og:image:width" content="1200" />
+			<meta property="og:image:height" content="630" />
+			<meta property="og:image:alt" content='עו"ד תומר תמסות, משרד עורכי דין' />
 			<meta property="og:locale" content="he_IL" />
 			<meta property="og:site_name" content="תומר תמסות - משרד עורכי דין" />
 
 			<meta name="twitter:card" content="summary_large_image" />
-			<meta name="twitter:title" content={title} />
-			<meta name="twitter:description" content={description} />
+			<meta name="twitter:title" content={shareTitle ?? title} />
+			<meta name="twitter:description" content={shareDescription ?? description} />
 			<meta name="twitter:image" content={image} />
 
 			{article && <meta property="article:published_time" content={article.published} />}

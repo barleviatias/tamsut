@@ -20,7 +20,11 @@ const websiteSchema = {
 export default function HomePage() {
 	return (
 		<>
-			<SEO path="/" jsonLd={[officeSchema, personSchema, websiteSchema]} />
+			<SEO
+				path="/"
+				shareTitle='עו"ד תומר תמסות | משרד עורכי דין'
+				shareDescription="קודם כל בן אדם, אחר כך עורך דין. תובע משטרתי לשעבר, מלווה בתעבורה, ביטוח לאומי, משרד הביטחון, נזיקין ותיקים אזרחיים. יקנעם, חיפה והצפון, בפריסה ארצית. זמין 24/7."
+				jsonLd={[officeSchema, personSchema, websiteSchema]} />
 			<Hero />
 			<VisionSection />
 			<ServicesSection />
