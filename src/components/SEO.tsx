@@ -11,6 +11,7 @@ interface SEOProps {
 	image?: string;
 	type?: string;
 	jsonLd?: object[];
+	article?: { published: string; modified?: string; section?: string };
 }
 
 const SEO: React.FC<SEOProps> = ({
@@ -21,6 +22,7 @@ const SEO: React.FC<SEOProps> = ({
 	image = `${SITE_URL}/linkImg.jpeg`,
 	type = 'website',
 	jsonLd = [],
+	article,
 }) => {
 	const url = `${SITE_URL}${path}`;
 
@@ -51,6 +53,11 @@ const SEO: React.FC<SEOProps> = ({
 			<meta name="twitter:title" content={title} />
 			<meta name="twitter:description" content={description} />
 			<meta name="twitter:image" content={image} />
+
+			{article && <meta property="article:published_time" content={article.published} />}
+			{article && <meta property="article:modified_time" content={article.modified ?? article.published} />}
+			{article && <meta property="article:author" content={`${SITE_URL}/about`} />}
+			{article?.section && <meta property="article:section" content={article.section} />}
 
 			<meta name="geo.region" content="IL-Z" />
 			<meta name="geo.placename" content="יקנעם" />

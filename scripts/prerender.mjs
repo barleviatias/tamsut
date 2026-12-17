@@ -10,7 +10,7 @@ const dist = path.join(root, 'dist');
 const SITE_URL = 'https://tamsut-law.co.il';
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-const { render, staticRoutes } = await import(
+const { render, staticRoutes, articles, services } = await import(
 	pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 );
 
@@ -49,5 +49,32 @@ ${staticRoutes
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
 console.log('wrote sitemap.xml with', staticRoutes.length, 'urls');
+
+// llms-full.txt: the full text of every practice page and article in plain markdown,
+// so AI answer engines (ChatGPT, Claude, Perplexity, Gemini) can read and cite it directly.
+const md = [];
+md.push('# תומר תמסות, משרד עורכי דין: המדריך המלא');
+md.push('');
+md.push('> עו"ד תומר תמסות, תובע משטרתי לשעבר בתעבורה, ולפני כן חוקר-בוחן תאונות דרכים ורכז מודיעין במשטרה הצבאית. יקנעם, חיפה והצפון, בפריסה ארצית. זמין 24/7: 050-7282180. מוטו: "קודם כל בן אדם, אחר כך עורך דין".');
+md.push('');
+md.push('## תחומי עיסוק');
+for (const s of services) {
+	md.push('', `### ${s.h1}`, `${SITE_URL}/${s.slug}`, '', ...s.intro, '');
+	if (s.keyFacts?.length) md.push(...s.keyFacts.map((f) => `- ${f}`), '');
+	for (const f of s.faq) md.push(`**${f.q}** ${f.a}`, '');
+}
+md.push('## מאמרים');
+for (const a of articles) {
+	md.push('', `### ${a.title}`, `${SITE_URL}/articles/${a.slug}`, `עודכן: ${a.updated ?? a.published}`, '', `**התשובה הקצרה:** ${a.summary}`, '');
+	for (const sec of a.sections) {
+		md.push(`#### ${sec.h2}`, '');
+		if (sec.paragraphs) md.push(...sec.paragraphs, '');
+		if (sec.bullets) md.push(...sec.bullets.map((b) => `- ${b}`), '');
+	}
+	for (const f of a.faq) md.push(`**${f.q}** ${f.a}`, '');
+}
+md.push('', 'המידע כללי ואינו מחליף ייעוץ משפטי אישי.');
+fs.writeFileSync(path.join(dist, 'llms-full.txt'), md.join('\n') + '\n');
+console.log('wrote llms-full.txt');
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });

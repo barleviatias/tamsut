@@ -114,13 +114,20 @@ export const faqSchema = (faq: { q: string; a: string }[]) => ({
 	})),
 });
 
-export const articleSchema = (a: {
-	title: string;
-	metaDescription: string;
-	slug: string;
-	published: string;
-	keywords: string[];
-}) => ({
+export const articleSchema = (
+	a: {
+		title: string;
+		metaDescription: string;
+		summary: string;
+		slug: string;
+		published: string;
+		updated?: string;
+		keywords: string[];
+		serviceSlug: string;
+		sections: { h2: string; paragraphs?: string[]; bullets?: string[] }[];
+	},
+	section?: string
+) => ({
 	'@context': 'https://schema.org',
 	'@type': 'Article',
 	headline: a.title,
@@ -128,12 +135,20 @@ export const articleSchema = (a: {
 	url: `${SITE_URL}/articles/${a.slug}`,
 	mainEntityOfPage: `${SITE_URL}/articles/${a.slug}`,
 	datePublished: a.published,
-	dateModified: a.published,
-	inLanguage: 'he',
+	dateModified: a.updated ?? a.published,
+	inLanguage: 'he-IL',
+	abstract: a.summary,
+	articleSection: section,
+	wordCount: [a.summary, ...a.sections.flatMap((s) => [s.h2, ...(s.paragraphs ?? []), ...(s.bullets ?? [])])]
+		.join(' ')
+		.split(/\s+/).length,
+	about: { '@type': 'Service', name: section, url: `${SITE_URL}/${a.serviceSlug}` },
+	isPartOf: { '@type': 'WebSite', name: 'תומר תמסות - משרד עורכי דין', url: SITE_URL },
+	speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.article-summary'] },
 	keywords: a.keywords.join(', '),
 	image: `${SITE_URL}/linkImg.jpeg`,
-	author: { '@id': PERSON_ID },
-	publisher: { '@id': OFFICE_ID },
+	author: { '@type': 'Person', '@id': PERSON_ID, name: 'עו"ד תומר תמסות', url: `${SITE_URL}/about`, jobTitle: 'עורך דין' },
+	publisher: { '@type': 'LegalService', '@id': OFFICE_ID, name: 'תומר תמסות - משרד עורכי דין', logo: `${SITE_URL}/assets/images/logo.png` },
 });
 
 export const serviceSchema = (s: ServicePage) => ({

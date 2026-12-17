@@ -17,4 +17,6 @@ export interface Article {
 	sections: ArticleSection[];
 	faq: { q: string; a: string }[];
 	published: string;
+	/** Last content update (defaults to published). Shown on the page and in schema. */
+	updated?: string;
 }

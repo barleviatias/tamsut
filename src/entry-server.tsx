@@ -5,6 +5,8 @@ import { Helmet } from 'react-helmet';
 import App, { staticRoutes } from './App';
 
 export { staticRoutes };
+export { articles } from './content/articles';
+export { services } from './content/services';
 
 export function render(url: string) {
 	const html = renderToString(

@@ -27,6 +27,8 @@ export default function ArticlePage() {
 	const service = getService(article.serviceSlug);
 	const path = articlePath(article);
 	const siblings = articlesForService(article.serviceSlug).filter((a) => a.slug !== article.slug);
+	const updated = article.updated ?? article.published;
+	const sectionId = (i: number) => `part-${i + 1}`;
 
 	return (
 		<>
@@ -36,8 +38,9 @@ export default function ArticlePage() {
 				keywords={article.keywords.join(', ')}
 				path={path}
 				type="article"
+				article={{ published: article.published, modified: updated, section: service?.navTitle }}
 				jsonLd={[
-					articleSchema(article),
+					articleSchema(article, service?.navTitle),
 					personSchema,
 					officeSchema,
 					faqSchema(article.faq),
@@ -84,9 +87,16 @@ export default function ArticlePage() {
 					</nav>
 					<h1 className="text-3xl md:text-5xl font-bold leading-tight mb-5">{article.title}</h1>
 					<p className="text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
-						<span>מאת עו"ד תומר תמסות</span>
+						<span>
+							מאת{' '}
+							<Link to="/about" rel="author" className="underline underline-offset-4 hover:text-[#C68A3B]">
+								עו"ד תומר תמסות
+							</Link>
+						</span>
 						<span aria-hidden="true">·</span>
-						<time dateTime={article.published}>{formatDate(article.published)}</time>
+						<span>
+							עודכן: <time dateTime={updated}>{formatDate(updated)}</time>
+						</span>
 					</p>
 				</div>
 			</section>
@@ -95,13 +105,43 @@ export default function ArticlePage() {
 				{/* Short answer first: easy to read, easy for Google and AI to quote */}
 				<div className="bg-white rounded-2xl shadow-sm p-7 md:p-9 border-r-4 border-[#C68A3B] mb-12">
 					<p className="text-lg font-bold text-[#C68A3B] mb-2">התשובה הקצרה</p>
-					<p className="text-xl leading-relaxed text-gray-800">{article.summary}</p>
+					<p className="text-xl leading-relaxed text-gray-800 article-summary">{article.summary}</p>
+					{service && (
+						<p className="mt-4 text-lg">
+							<Link to={`/${service.slug}`} className="font-bold text-[#23494E] underline underline-offset-4 hover:text-[#C68A3B]">
+								עורך דין {service.localPhrase ?? service.navTitle}: כל המידע והליווי האישי
+							</Link>
+						</p>
+					)}
 				</div>
 
+				{/* Table of contents: jump links (Google can show them as sitelinks) */}
+				<nav aria-labelledby="toc" className="mb-12 bg-[#23494E]/5 rounded-2xl p-6 md:p-8">
+					<p id="toc" className="text-lg font-bold text-[#23494E] mb-3">
+						במאמר הזה
+					</p>
+					<ol className="space-y-2 list-decimal pr-6 text-lg">
+						{article.sections.map((s, i) => (
+							<li key={s.h2}>
+								<a href={`#${sectionId(i)}`} className="text-[#23494E] underline-offset-4 hover:underline hover:text-[#C68A3B]">
+									{s.h2}
+								</a>
+							</li>
+						))}
+						{article.faq.length > 0 && (
+							<li>
+								<a href="#faq" className="text-[#23494E] underline-offset-4 hover:underline hover:text-[#C68A3B]">
+									שאלות נפוצות
+								</a>
+							</li>
+						)}
+					</ol>
+				</nav>
+
 				<div className="space-y-12">
-					{article.sections.map((s) => (
-						<section key={s.h2}>
-							<h2 className="text-2xl md:text-3xl font-bold text-[#23494E] mb-4 flex items-center gap-3">
+					{article.sections.map((s, i) => (
+						<section key={s.h2} aria-labelledby={sectionId(i)}>
+							<h2 id={sectionId(i)} className="scroll-mt-28 text-2xl md:text-3xl font-bold text-[#23494E] mb-4 flex items-center gap-3">
 								<span className="w-8 h-1 bg-[#C68A3B] rounded-full inline-block shrink-0" aria-hidden="true" />
 								{s.h2}
 							</h2>
