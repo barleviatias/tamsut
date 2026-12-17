@@ -252,7 +252,7 @@ export default function ServicePage() {
 				<section className="bg-[#23494E] text-white rounded-2xl p-8 md:p-12 text-center">
 					<p className="text-2xl md:text-3xl font-bold mb-2">רוצה לדבר עכשיו?</p>
 					<p className="text-lg text-gray-200 mb-8">
-						שיחה ראשונה בלי עלות ובלי התחייבות. אני עונה בעצמי, 24/7.
+						שיחת ייעוץ ראשונית ללא עלות וללא התחייבות. זמינות מלאה 24/7.
 					</p>
 					<div className="flex justify-center">
 						<CallButtons dark />

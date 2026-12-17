@@ -200,7 +200,7 @@ export default function ArticlePage() {
 				<section className="bg-[#23494E] text-white rounded-2xl p-8 md:p-10 text-center my-14">
 					<p className="text-2xl md:text-3xl font-bold mb-2">רוצים שאבדוק את המקרה שלכם?</p>
 					<p className="text-lg text-gray-200 mb-6">
-						שיחה ראשונה בלי עלות ובלי התחייבות. אני עונה בעצמי, 24/7.
+						שיחת ייעוץ ראשונית ללא עלות וללא התחייבות. זמינות מלאה 24/7.
 					</p>
 					<div className="flex justify-center">
 						<CallButtons dark />

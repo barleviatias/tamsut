@@ -36,7 +36,7 @@ export default function AuthorCard() {
 				<p className="text-[#C68A3B] font-bold mb-3">"{business.motto}"</p>
 				<p className="text-lg text-gray-700 leading-relaxed mb-4">
 					תובע משטרתי לשעבר בתעבורה, ולפני כן חוקר-בוחן תאונות דרכים ורכז מודיעין במשטרה
-					הצבאית. מלווה אנשים בפריסה ארצית. אני עונה בעצמי, 24/7.
+					הצבאית. מלווה לקוחות בפריסה ארצית, בזמינות מלאה 24/7.
 				</p>
 				<Link to="/about" className="text-[#23494E] font-bold underline underline-offset-4 hover:text-[#C68A3B]">
 					להכיר אותי יותר
