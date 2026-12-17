@@ -91,6 +91,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tamsut-law.co.il/privacy-protection</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tamsut-law.co.il/articles</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
@@ -227,6 +232,21 @@
   </url>
   <url>
     <loc>https://tamsut-law.co.il/articles/loan-agreement-between-family-friends</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/articles/privacy-law-amendment-13-what-changed</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/articles/website-privacy-policy-cookies-amendment-13</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/articles/data-security-regulations-small-business</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.6</priority>
   </url>

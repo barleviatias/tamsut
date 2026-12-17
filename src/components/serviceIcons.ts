@@ -8,6 +8,7 @@ import {
 	Landmark,
 	Scale,
 	FileSignature,
+	Lock,
 	type LucideIcon,
 } from 'lucide-react';
 
@@ -21,4 +22,5 @@ export const serviceIcons: Record<string, LucideIcon> = {
 	Landmark,
 	Scale,
 	FileSignature,
+	Lock,
 };

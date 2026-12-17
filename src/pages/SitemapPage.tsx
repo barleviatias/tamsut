@@ -10,7 +10,7 @@ export default function SitemapPage() {
 	const groups: [string, string][] = [
 		['traffic', 'דיני תעבורה'],
 		['rights', 'זכויות: ביטוח לאומי ומשרד הביטחון'],
-		['civil', 'נזיקין ואזרחי'],
+		['civil', 'נזיקין, אזרחי והגנת הפרטיות'],
 	];
 	return (
 		<>
