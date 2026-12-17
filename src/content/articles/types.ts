@@ -5,7 +5,7 @@ export interface ArticleSection {
 }
 
 export interface ArticleExpansion {
-	sections: ArticleSection[];
+	sections?: ArticleSection[];
 	faq?: { q: string; a: string }[];
 }
 
