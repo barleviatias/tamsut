@@ -16,27 +16,38 @@ const drugSearch: CaseStory = {
 const drunk700: CaseStory = {
 	title: '700 בינשוף, ו-4 חודשי פסילה בלבד',
 	paragraphs: [
-		'לקוח שלי נתפס בשכרות עם תוצאה של יותר מ-700 בינשוף. הרף בחוק הוא 240, כלומר פי שלושה. על הנייר זה נראה כמו תיק אבוד, ובדרך כלל מדובר על פסילה של שנתיים לפחות.',
+		'לקוח שלי נתפס בשכרות עם תוצאה של יותר מ-700 בינשוף. הרף בחוק הוא 240, כלומר פי שלושה. במבט ראשון זה נראה כמו תיק אבוד, ובדרך כלל מדובר על פסילה של שנתיים לפחות.',
 		'ישבתי על חומר החקירה ומצאתי בו כשלים בראיות. בסוף הוא יצא עם 4 חודשי פסילה בלבד.',
 	],
 };
 
 const acquittal: CaseStory = {
-	title: 'זיכוי מלא בגלל כשלים בראיות',
+	title: 'נהיגה בהשפעת סמים: זיכוי מלא',
 	paragraphs: [
-		'היו לי גם תיקים שהסתיימו בזיכוי מלא. לא בגלל טריק, אלא כי בדקתי כל ראיה עד הסוף ומצאתי שהתביעה לא הוכיחה את מה שהיא הייתה צריכה להוכיח.',
+		'לקוח שלי הואשם בנהיגה תחת השפעת סמים.',
+		'בדקתי כל ראיה בתיק עד הסוף, ומצאתי כשלים שהתביעה לא הצליחה להסביר. בסוף הוא זוכה זיכוי מלא.',
 		'כתובע לשעבר אני יודע איך תיק אמור להיבנות. כשהוא לא בנוי נכון, אני יודע איפה לחפש.',
+	],
+};
+
+const licensingOffice: CaseStory = {
+	title: 'משרד הרישוי: פסילות שקוצרו והפקדות שבוטלו',
+	paragraphs: [
+		'הרבה נהגים מקבלים מכתב ממשרד הרישוי ובטוחים שאין מה לעשות. בפועל, יש.',
+		'ייצגתי נהגים מול משרד הרישוי והצלחתי לקצר להם פסילות, ובמקרים אחרים גם לבטל לגמרי את הדרישה להפקיד את הרישיון. הכל התחיל מבדיקה של ההחלטה ומטיעון מסודר בזמן.',
 	],
 };
 
 export const caseDisclaimer = 'הפרטים שונו כדי לשמור על פרטיות. כל תיק שונה, ותוצאה בתיק אחד לא מבטיחה תוצאה בתיק אחר.';
 
 export const articleCases: Record<string, CaseStory[]> = {
-	'driving-under-drugs-cannabis': [drugSearch],
-	'drunk-driving-first-offense-penalty': [drunk700, acquittal],
-	'refusing-breathalyzer-test': [acquittal],
+	'driving-under-drugs-cannabis': [drugSearch, acquittal],
+	'drunk-driving-first-offense-penalty': [drunk700],
+	'licensing-office-disqualification-hearing': [licensingOffice],
+	'driving-points-system-how-many-points': [licensingOffice],
 };
 
 export const serviceCases: Record<string, CaseStory[]> = {
 	'drunk-driving': [drunk700, drugSearch, acquittal],
+	'license-suspension': [licensingOffice],
 };
