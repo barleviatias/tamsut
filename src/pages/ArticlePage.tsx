@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { BookOpen, CheckCircle, ChevronDown, Star } from 'lucide-react';
 import NotFoundPage from './NotFoundPage';
 import SEO from '../components/SEO';
+import { HeadingIcon, iconForHeading } from '../components/HeadingIcon';
+import { serviceIcons } from '../components/serviceIcons';
 import GoogleReviewsStrip from '../components/GoogleReviewsStrip';
 import AuthorCard from '../components/AuthorCard';
 import { CallButtons } from './ServicePage';
@@ -142,7 +144,7 @@ export default function ArticlePage() {
 					{article.sections.map((s, i) => (
 						<section key={s.h2} aria-labelledby={sectionId(i)}>
 							<h2 id={sectionId(i)} className="scroll-mt-28 text-2xl md:text-3xl font-bold text-[#23494E] mb-4 flex items-center gap-3">
-								<span className="w-8 h-1 bg-[#C68A3B] rounded-full inline-block shrink-0" aria-hidden="true" />
+								<HeadingIcon icon={iconForHeading(s.h2, (service && serviceIcons[service.icon]) || undefined)} />
 								{s.h2}
 							</h2>
 							{s.paragraphs?.map((p) => (

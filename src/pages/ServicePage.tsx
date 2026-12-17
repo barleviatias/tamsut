@@ -1,6 +1,23 @@
 import { Link, useParams } from 'react-router-dom';
 import NotFoundPage from './NotFoundPage';
-import { CheckCircle, ChevronDown, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
+import {
+	CheckCircle,
+	ChevronDown,
+	Clock,
+	Compass,
+	Handshake,
+	HelpCircle,
+	Info,
+	Lightbulb,
+	ListChecks,
+	MapPin,
+	MessageCircle,
+	Newspaper,
+	Phone,
+	Star,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { HeadingIcon } from '../components/HeadingIcon';
 import SEO from '../components/SEO';
 import GoogleReviewsStrip from '../components/GoogleReviewsStrip';
 import AuthorCard from '../components/AuthorCard';
@@ -42,10 +59,21 @@ export function CallButtons({ dark = false }: { dark?: boolean }) {
 	);
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
+const sectionIcons: Record<string, LucideIcon> = {
+	intro: Lightbulb,
+	facts: Info,
+	when: Clock,
+	help: Handshake,
+	steps: ListChecks,
+	faq: HelpCircle,
+	articles: Newspaper,
+	related: Compass,
+};
+
+function SectionTitle({ icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
 	return (
 		<h2 className="text-3xl md:text-4xl font-bold text-[#23494E] mb-6 flex items-center gap-3">
-			<span className="w-10 h-1 bg-[#C68A3B] rounded-full inline-block" aria-hidden="true" />
+			<HeadingIcon icon={icon} />
 			{children}
 		</h2>
 	);
@@ -134,7 +162,7 @@ export default function ServicePage() {
 			<div className="container mx-auto px-4 py-14 md:py-20 space-y-16 max-w-4xl">
 				{/* In plain words */}
 				<section aria-labelledby="intro">
-					<SectionTitle>
+					<SectionTitle icon={sectionIcons.intro}>
 						<span id="intro">במילים פשוטות</span>
 					</SectionTitle>
 					<div className="space-y-5 text-xl leading-relaxed text-gray-800">
@@ -147,7 +175,7 @@ export default function ServicePage() {
 				{/* Key facts: short, quotable statements */}
 				{service.keyFacts && service.keyFacts.length > 0 && (
 					<section aria-labelledby="facts" className="bg-[#23494E]/5 rounded-2xl p-8 md:p-10 border border-[#23494E]/10">
-						<SectionTitle>
+						<SectionTitle icon={sectionIcons.facts}>
 							<span id="facts">חשוב לדעת</span>
 						</SectionTitle>
 						<ul className="space-y-4">
@@ -163,7 +191,7 @@ export default function ServicePage() {
 
 				{/* When to call */}
 				<section aria-labelledby="when" className="bg-white rounded-2xl shadow-sm p-8 md:p-10 border-r-4 border-[#C68A3B]">
-					<SectionTitle>
+					<SectionTitle icon={sectionIcons.when}>
 						<span id="when">מתי כדאי לפנות אליי?</span>
 					</SectionTitle>
 					<p className="text-xl text-gray-800 leading-relaxed mb-6 font-bold">
@@ -182,7 +210,7 @@ export default function ServicePage() {
 
 				{/* How I help */}
 				<section aria-labelledby="help">
-					<SectionTitle>
+					<SectionTitle icon={sectionIcons.help}>
 						<span id="help">איך אני עוזר לך</span>
 					</SectionTitle>
 					<ul className="grid md:grid-cols-2 gap-4">
@@ -196,7 +224,7 @@ export default function ServicePage() {
 
 				{/* Steps */}
 				<section aria-labelledby="steps">
-					<SectionTitle>
+					<SectionTitle icon={sectionIcons.steps}>
 						<span id="steps">מה עושים עכשיו? {service.steps.length} צעדים פשוטים</span>
 					</SectionTitle>
 					<ol className="space-y-5">
@@ -254,7 +282,7 @@ export default function ServicePage() {
 
 				{/* FAQ */}
 				<section aria-labelledby="faq">
-					<SectionTitle>
+					<SectionTitle icon={sectionIcons.faq}>
 						<span id="faq">שאלות נפוצות</span>
 					</SectionTitle>
 					<div className="space-y-4">
@@ -276,7 +304,7 @@ export default function ServicePage() {
 				{/* Articles on this topic */}
 				{serviceArticles.length > 0 && (
 					<section aria-labelledby="articles">
-						<SectionTitle>
+						<SectionTitle icon={sectionIcons.articles}>
 							<span id="articles">מאמרים בנושא</span>
 						</SectionTitle>
 						<div className="grid md:grid-cols-3 gap-5">
@@ -298,7 +326,7 @@ export default function ServicePage() {
 				{/* Related */}
 				{related.length > 0 && (
 					<section aria-labelledby="related">
-						<SectionTitle>
+						<SectionTitle icon={sectionIcons.related}>
 							<span id="related">אולי יעניין אותך גם</span>
 						</SectionTitle>
 						<div className="grid md:grid-cols-2 gap-5">
