@@ -115,3 +115,9 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Prevent sideways scrolling on phones (entrance animations start off-screen) */
+html,
+body {
+  overflow-x: clip;
+}

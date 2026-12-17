@@ -119,7 +119,11 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<div className="border-t border-white/15 mt-10 pt-6 flex flex-col md:flex-row gap-4 justify-between items-center text-sm text-gray-300">
+				<p className="mt-10 max-w-2xl mx-auto text-center text-gray-200">
+					אנו מתחייבים לשמירה על פרטיותך ולשקיפות מלאה לאורך כל התהליך. המשרד שלנו
+					דוגל במקצועיות, אמינות ושירות אישי לכל לקוח.
+				</p>
+				<div className="border-t border-white/15 mt-6 pt-6 flex flex-col md:flex-row gap-4 justify-between items-center text-sm text-gray-300">
 					<p>© {new Date().getFullYear()} כל הזכויות שמורות למשרד עו"ד תומר תמסות</p>
 					<div className="flex gap-6">
 						<Link to="/about" className="hover:text-[#C68A3B]">

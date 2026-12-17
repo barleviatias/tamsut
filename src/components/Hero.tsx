@@ -1,13 +1,18 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { siteText } from '../config';
+import { servicesByCategory } from '../content/services';
+import { serviceIcons } from './serviceIcons';
+
+const focus = servicesByCategory('traffic');
 
 const Hero: React.FC = () => {
 	return (
-		<header
+		<section
 			className="relative bg-[#23494E] text-white overflow-hidden min-h-[90vh]"
-			role="banner">
+			aria-label="ייצוג מקצועי בתיקי תעבורה">
 			{/* Background decorative elements */}
 			<div className="absolute inset-0" aria-hidden="true">
 				<div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#23494E] to-[#1a363a] opacity-90"></div>
@@ -64,6 +69,23 @@ const Hero: React.FC = () => {
 						<p className="text-xl sm:text-2xl mb-8 sm:mb-10 text-gray-200 leading-relaxed max-w-2xl md:mr-0 mr-auto ml-auto">
 							{siteText.hero.description}
 						</p>
+						<ul
+							className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-8 sm:mb-10 justify-center md:justify-start"
+							aria-label="תחומי ההתמחות המרכזיים">
+							{focus.map((s) => {
+								const Icon = serviceIcons[s.icon];
+								return (
+									<li key={s.slug}>
+										<Link
+											to={`/${s.slug}`}
+											className="flex items-center justify-center gap-2 border-2 border-[#C68A3B]/70 bg-white/5 hover:bg-[#C68A3B] text-white rounded-full px-5 py-3 text-lg font-medium transition-colors">
+											{Icon && <Icon className="w-5 h-5" aria-hidden="true" />}
+											{s.navTitle}
+										</Link>
+									</li>
+								);
+							})}
+						</ul>
 						<motion.a
 							href="#contact"
 							className="inline-flex items-center justify-center gap-3 bg-[#C68A3B] text-white px-8 sm:px-10 py-4 rounded-lg text-lg font-medium hover:bg-[#B57A2B] transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg"
@@ -76,7 +98,7 @@ const Hero: React.FC = () => {
 					</motion.div>
 				</div>
 			</div>
-		</header>
+		</section>
 	);
 };
 

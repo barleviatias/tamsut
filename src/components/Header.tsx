@@ -65,9 +65,9 @@ function Header() {
 	return (
 		<header className="bg-[#23494E] text-white relative z-40">
 			<div className="container mx-auto px-4 py-4">
-				<div className="flex justify-between items-center gap-4">
+				<div className="flex justify-between items-center gap-2 sm:gap-4">
 					<Link to="/" className="flex items-center" aria-label="תומר תמסות, לדף הבית">
-						<div className="w-14 h-14 sm:w-16 sm:h-16">
+						<div className="w-11 h-11 sm:w-16 sm:h-16 shrink-0">
 							<img
 								src="/assets/images/logo.png"
 								alt={siteText.company.logo.alt}
@@ -76,11 +76,11 @@ function Header() {
 								height="64"
 							/>
 						</div>
-						<div className="mr-4 sm:mr-6">
-							<span className="block text-2xl font-bold font-[DanidinCondensed] whitespace-nowrap">
+						<div className="mr-2 sm:mr-6">
+							<span className="block text-xl sm:text-2xl font-bold font-[DanidinCondensed] whitespace-nowrap">
 								{siteText.company.name}
 							</span>
-							<span className="block text-sm text-[#8CAE9D] whitespace-nowrap">
+							<span className="block text-xs sm:text-sm text-[#8CAE9D] whitespace-nowrap">
 								{siteText.company.tagline}
 							</span>
 						</div>
@@ -92,6 +92,9 @@ function Header() {
 						<Link to="/" className="py-2 hover:text-[#C68A3B] transition-colors">
 							דף הבית
 						</Link>
+						<Link to="/#about" className="py-2 hover:text-[#C68A3B] transition-colors">
+							{siteText.navigation.vision}
+						</Link>
 						<Dropdown
 							label="דיני תעבורה"
 							items={trafficLinks}
@@ -99,7 +102,7 @@ function Header() {
 						/>
 						<Dropdown label="תחומים נוספים" items={otherLinks} />
 						<Link to="/about" className="py-2 hover:text-[#C68A3B] transition-colors">
-							אודות
+							{siteText.navigation.about}
 						</Link>
 						<Link
 							to="/#testimonials"
@@ -111,13 +114,18 @@ function Header() {
 						</a>
 					</nav>
 
-					<div className="flex items-center gap-3">
+					<div className="flex items-center gap-2 sm:gap-3">
 						<a
 							href={business.phoneHref}
-							className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-2 whitespace-nowrap bg-[#C68A3B] text-white px-5 py-2.5 rounded-lg hover:bg-[#B07A2A] transition-colors shadow-lg font-medium"
+							className="hidden xl:inline-flex items-center gap-2 whitespace-nowrap border border-white/40 text-white px-4 py-2.5 rounded-lg hover:border-[#C68A3B] hover:text-[#C68A3B] transition-colors"
 							aria-label={`התקשרו עכשיו ${business.phoneDisplay}`}>
 							<Phone className="w-5 h-5" aria-hidden="true" />
 							<span dir="ltr">{business.phoneDisplay}</span>
+						</a>
+						<a
+							href="#contact"
+							className="inline-block whitespace-nowrap bg-[#C68A3B] text-white text-sm sm:text-base px-3 sm:px-6 py-2 sm:py-2.5 rounded-lg hover:bg-[#B07A2A] transition-colors shadow-lg hover:shadow-xl">
+							{siteText.navigation.initialConsult}
 						</a>
 						<button
 							type="button"
@@ -153,6 +161,9 @@ function Header() {
 						<Link to="/" className="block py-3 border-b border-white/10">
 							דף הבית
 						</Link>
+						<Link to="/#about" className="block py-3 border-b border-white/10">
+							{siteText.navigation.vision}
+						</Link>
 						<p className="mt-6 mb-2 text-[#C68A3B] font-bold text-lg">דיני תעבורה</p>
 						{trafficLinks.map((s) => (
 							<Link
@@ -172,7 +183,7 @@ function Header() {
 							</Link>
 						))}
 						<Link to="/about" className="block py-3 border-b border-white/10 mt-6">
-							אודות
+							{siteText.navigation.about}
 						</Link>
 						<Link to="/#testimonials" className="block py-3 border-b border-white/10">
 							המלצות
