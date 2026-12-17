@@ -97,7 +97,7 @@ export default function Footer() {
 								<span>
 									יקנעם, חיפה והצפון.
 									<br />
-									מגיע גם למרכז לפי הצורך.
+									שירות בפריסה ארצית.
 								</span>
 							</li>
 							<li>

@@ -232,12 +232,12 @@ export default function ServicePage() {
 					<MapPin className="w-10 h-10 text-[#C68A3B] shrink-0" aria-hidden="true" />
 					<div>
 						<h2 id="area" className="text-2xl md:text-3xl font-bold text-[#23494E] mb-3">
-							שירות בצפון ובכל הארץ
+							יקנעם, חיפה והצפון, בפריסה ארצית
 						</h2>
 						<p className="text-lg text-gray-800 leading-relaxed">
 							עורך דין {service.localPhrase ?? service.navTitle} ביקנעם, בחיפה, בקריות,
-							בעפולה, בנצרת, בחדרה, בזכרון יעקב, בכרמיאל ובכל הצפון. אני מגיע גם למרכז
-							ולכל הארץ לפי הצורך, וזמין 24/7 בטלפון{' '}
+							בעפולה, בנצרת, בחדרה, בזכרון יעקב, בכרמיאל ובכל הצפון, ובפריסה ארצית בכל
+							בתי המשפט והוועדות. זמין 24/7 בטלפון{' '}
 							<a href={business.phoneHref} className="font-bold text-[#23494E] underline" dir="ltr">
 								{business.phoneDisplay}
 							</a>

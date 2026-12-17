@@ -17,7 +17,7 @@ export const business = {
 	googleReviewCount: 44,
 	hours: 'זמין 24/7, כל ימות השבוע',
 	city: 'יקנעם',
-	region: 'מחדרה צפונה, ובכל הארץ לפי הצורך',
+	region: 'יקנעם, חיפה והצפון, בפריסה ארצית',
 	areaServed: [
 		'יקנעם',
 		'חיפה',
