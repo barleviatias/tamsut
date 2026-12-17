@@ -166,6 +166,10 @@ export default function ServicePage() {
 					<SectionTitle>
 						<span id="when">מתי כדאי לפנות אליי?</span>
 					</SectionTitle>
+					<p className="text-xl text-gray-800 leading-relaxed mb-6 font-bold">
+						הכי טוב לפנות כבר בהתחלה. הצעדים הראשונים קובעים הרבה מהתוצאה, ועורך דין לצידך
+						מהרגע הראשון חוסך טעויות שקשה לתקן אחר כך.
+					</p>
 					<ul className="space-y-4">
 						{service.whenToCall.map((item) => (
 							<li key={item} className="flex items-start gap-3 text-xl text-gray-800">
