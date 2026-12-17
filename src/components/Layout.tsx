@@ -8,6 +8,7 @@ import FloatingWhatsAppButton from './FloatingWhatsAppButton';
 import MobileCallBar from './MobileCallBar';
 import AccessibilityMenu from './AccessibilityMenu';
 import ScrollEffects from './ScrollEffects';
+import CookieConsent from './CookieConsent';
 import { installContactClickTracking, trackPageView } from '../services/googleAnalytics';
 
 function ScrollManager() {
@@ -66,6 +67,7 @@ export default function Layout() {
 				<FloatingWhatsAppButton />
 				<MobileCallBar />
 				<AccessibilityMenu />
+				<CookieConsent />
 			</div>
 		</MotionConfig>
 	);

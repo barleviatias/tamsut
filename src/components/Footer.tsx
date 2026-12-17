@@ -157,6 +157,12 @@ export default function Footer() {
 						<Link to="/editorial-policy" className="hover:text-[#C68A3B]">
 							מדיניות תוכן
 						</Link>
+						<button
+							type="button"
+							onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+							className="hover:text-[#C68A3B]">
+							הגדרות עוגיות
+						</button>
 					</div>
 				</div>
 				<p className="text-xs text-gray-400 mt-4 text-center md:text-right">
