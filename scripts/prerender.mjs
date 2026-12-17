@@ -66,6 +66,7 @@ for (const s of services) {
 md.push('## מאמרים');
 for (const a of articles) {
 	md.push('', `### ${a.title}`, `${SITE_URL}/articles/${a.slug}`, `עודכן: ${a.updated ?? a.published}`, '', `**התשובה הקצרה:** ${a.summary}`, '');
+	if (a.voice) md.push('**מהניסיון של עו"ד תומר תמסות:**', ...a.voice, '');
 	for (const sec of a.sections) {
 		md.push(`#### ${sec.h2}`, '');
 		if (sec.paragraphs) md.push(...sec.paragraphs, '');

@@ -4,12 +4,14 @@ import { rightsArticles } from './rights';
 import { civilArticles } from './civil';
 import { mainExpansions } from './expansions-main';
 import { otherExpansions } from './expansions-other';
+import { voices } from './voices';
 
 const expansions = { ...mainExpansions, ...otherExpansions };
 
 // Extra sections go before the closing section of each article; extra FAQs are appended.
 const expand = (a: Article): Article => {
 	const x = expansions[a.slug];
+	a = { ...a, voice: voices[a.slug] };
 	if (!x) return a;
 	const last = a.sections.length - 1;
 	return {

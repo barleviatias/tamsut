@@ -140,6 +140,31 @@ export default function ArticlePage() {
 					</ol>
 				</nav>
 
+				{article.voice && (
+					<aside
+						aria-label="מהניסיון שלי"
+						className="mb-12 flex flex-col sm:flex-row gap-5 items-start bg-white border-r-4 border-[#C68A3B] rounded-2xl shadow-md p-6 md:p-8">
+						<img
+							src="/assets/images/tomer-400.webp"
+							alt='עו"ד תומר תמסות'
+							width="80"
+							height="80"
+							loading="lazy"
+							decoding="async"
+							className="w-20 h-20 rounded-full object-cover object-top shrink-0 border-2 border-[#C68A3B]/40"
+						/>
+						<div>
+							<p className="text-lg font-bold text-[#C68A3B] mb-2">מהניסיון שלי</p>
+							<div className="space-y-3 text-xl leading-relaxed text-gray-800 article-voice">
+								{article.voice.map((p) => (
+									<p key={p}>{p}</p>
+								))}
+							</div>
+							<p className="mt-3 text-base font-bold text-[#23494E]">עו"ד תומר תמסות</p>
+						</div>
+					</aside>
+				)}
+
 				<div className="space-y-12">
 					{article.sections.map((s, i) => (
 						<section key={s.h2} aria-labelledby={sectionId(i)}>
