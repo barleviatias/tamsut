@@ -5,6 +5,7 @@ import SEO from '../components/SEO';
 import { serviceIcons } from '../components/serviceIcons';
 import { business } from '../config/business';
 import { categoryNames, getService } from '../content/services';
+import { articlePath, articlesForService } from '../content/articles';
 import {
 	breadcrumbSchema,
 	faqSchema,
@@ -59,6 +60,7 @@ export default function ServicePage() {
 	const Icon = serviceIcons[service.icon];
 	const path = `/${service.slug}`;
 	const related = service.related.map(getService).filter(Boolean);
+	const serviceArticles = articlesForService(service.slug);
 
 	return (
 		<>
@@ -264,6 +266,28 @@ export default function ServicePage() {
 						))}
 					</div>
 				</section>
+
+				{/* Articles on this topic */}
+				{serviceArticles.length > 0 && (
+					<section aria-labelledby="articles">
+						<SectionTitle>
+							<span id="articles">מאמרים בנושא</span>
+						</SectionTitle>
+						<div className="grid md:grid-cols-3 gap-5">
+							{serviceArticles.map((a) => (
+								<Link
+									key={a.slug}
+									to={articlePath(a)}
+									className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow flex flex-col">
+									<h3 className="text-xl font-bold text-[#23494E] group-hover:text-[#C68A3B] mb-2 leading-snug">
+										{a.title}
+									</h3>
+									<span className="mt-auto pt-3 text-[#C68A3B] font-bold">לקריאה</span>
+								</Link>
+							))}
+						</div>
+					</section>
+				)}
 
 				{/* Related */}
 				{related.length > 0 && (

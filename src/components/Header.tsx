@@ -104,6 +104,9 @@ function Header() {
 						<Link to="/about" className="py-2 hover:text-[#C68A3B] transition-colors">
 							{siteText.navigation.about}
 						</Link>
+						<Link to="/articles" className="py-2 hover:text-[#C68A3B] transition-colors">
+							מאמרים
+						</Link>
 						<Link
 							to="/#testimonials"
 							className="py-2 hover:text-[#C68A3B] transition-colors">
@@ -184,6 +187,9 @@ function Header() {
 						))}
 						<Link to="/about" className="block py-3 border-b border-white/10 mt-6">
 							{siteText.navigation.about}
+						</Link>
+						<Link to="/articles" className="block py-3 border-b border-white/10">
+							מאמרים ומדריכים
 						</Link>
 						<Link to="/#testimonials" className="block py-3 border-b border-white/10">
 							המלצות

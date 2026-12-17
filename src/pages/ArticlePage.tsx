@@ -1,0 +1,202 @@
+import { Link, useParams } from 'react-router-dom';
+import { BookOpen, CheckCircle, ChevronDown, Star } from 'lucide-react';
+import NotFoundPage from './NotFoundPage';
+import SEO from '../components/SEO';
+import { CallButtons } from './ServicePage';
+import { business } from '../config/business';
+import { getService } from '../content/services';
+import { articlePath, articlesForService, getArticle } from '../content/articles';
+import {
+	articleSchema,
+	breadcrumbSchema,
+	faqSchema,
+	officeSchema,
+	personSchema,
+} from '../content/schema';
+
+const formatDate = (iso: string) =>
+	new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+export default function ArticlePage() {
+	const { slug = '' } = useParams();
+	const article = getArticle(slug);
+	if (!article) return <NotFoundPage />;
+
+	const service = getService(article.serviceSlug);
+	const path = articlePath(article);
+	const siblings = articlesForService(article.serviceSlug).filter((a) => a.slug !== article.slug);
+
+	return (
+		<>
+			<SEO
+				title={article.metaTitle}
+				description={article.metaDescription}
+				keywords={article.keywords.join(', ')}
+				path={path}
+				type="article"
+				jsonLd={[
+					articleSchema(article),
+					personSchema,
+					officeSchema,
+					faqSchema(article.faq),
+					breadcrumbSchema([
+						{ name: 'דף הבית', path: '/' },
+						{ name: 'מאמרים', path: '/articles' },
+						{ name: article.title, path },
+					]),
+				]}
+			/>
+
+			<section className="relative bg-[#23494E] text-white overflow-hidden">
+				<div
+					className="absolute -top-24 -left-24 w-80 h-80 bg-[#C68A3B]/20 rounded-full blur-3xl"
+					aria-hidden="true"
+				/>
+				<div className="container mx-auto px-4 py-12 md:py-16 relative max-w-4xl">
+					<nav aria-label="פירורי לחם" className="text-sm text-gray-300 mb-6">
+						<ol className="flex flex-wrap gap-2">
+							<li>
+								<Link to="/" className="hover:text-[#C68A3B] hover:underline underline-offset-4">
+									דף הבית
+								</Link>
+							</li>
+							<li aria-hidden="true">/</li>
+							<li>
+								<Link to="/articles" className="hover:text-[#C68A3B] hover:underline underline-offset-4">
+									מאמרים
+								</Link>
+							</li>
+							{service && (
+								<>
+									<li aria-hidden="true">/</li>
+									<li>
+										<Link
+											to={`/${service.slug}`}
+											className="hover:text-[#C68A3B] hover:underline underline-offset-4">
+											{service.navTitle}
+										</Link>
+									</li>
+								</>
+							)}
+						</ol>
+					</nav>
+					<h1 className="text-3xl md:text-5xl font-bold leading-tight mb-5">{article.title}</h1>
+					<p className="text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
+						<span>מאת עו"ד תומר תמסות</span>
+						<span aria-hidden="true">·</span>
+						<time dateTime={article.published}>{formatDate(article.published)}</time>
+					</p>
+				</div>
+			</section>
+
+			<article className="container mx-auto px-4 py-12 md:py-16 max-w-3xl">
+				{/* Short answer first: easy to read, easy for Google and AI to quote */}
+				<div className="bg-white rounded-2xl shadow-sm p-7 md:p-9 border-r-4 border-[#C68A3B] mb-12">
+					<p className="text-lg font-bold text-[#C68A3B] mb-2">התשובה הקצרה</p>
+					<p className="text-xl leading-relaxed text-gray-800">{article.summary}</p>
+				</div>
+
+				<div className="space-y-12">
+					{article.sections.map((s) => (
+						<section key={s.h2}>
+							<h2 className="text-2xl md:text-3xl font-bold text-[#23494E] mb-4 flex items-center gap-3">
+								<span className="w-8 h-1 bg-[#C68A3B] rounded-full inline-block shrink-0" aria-hidden="true" />
+								{s.h2}
+							</h2>
+							{s.paragraphs?.map((p) => (
+								<p key={p} className="text-xl leading-relaxed text-gray-800 mb-4">
+									{p}
+								</p>
+							))}
+							{s.bullets && (
+								<ul className="space-y-3">
+									{s.bullets.map((b) => (
+										<li key={b} className="flex items-start gap-3 text-xl text-gray-800 leading-relaxed">
+											<CheckCircle className="w-6 h-6 text-[#C68A3B] shrink-0 mt-1" aria-hidden="true" />
+											<span>{b}</span>
+										</li>
+									))}
+								</ul>
+							)}
+						</section>
+					))}
+				</div>
+
+				<section className="bg-[#23494E] text-white rounded-2xl p-8 md:p-10 text-center my-14">
+					<p className="text-2xl md:text-3xl font-bold mb-2">רוצים שאבדוק את המקרה שלכם?</p>
+					<p className="text-lg text-gray-200 mb-6">
+						שיחה ראשונה בלי עלות ובלי התחייבות. אני עונה בעצמי, 24/7.
+					</p>
+					<div className="flex justify-center">
+						<CallButtons dark />
+					</div>
+					<a
+						href={business.googleProfile}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="mt-6 inline-flex items-center gap-1 text-gray-300 hover:text-white">
+						<Star className="w-4 h-4 fill-[#C68A3B] text-[#C68A3B]" aria-hidden="true" />
+						{business.googleRating} בגוגל ({business.googleReviewCount} ביקורות)
+					</a>
+				</section>
+
+				{article.faq.length > 0 && (
+					<section aria-labelledby="faq" className="mb-14">
+						<h2 id="faq" className="text-2xl md:text-3xl font-bold text-[#23494E] mb-5">
+							שאלות נפוצות
+						</h2>
+						<div className="space-y-4">
+							{article.faq.map((f) => (
+								<details key={f.q} className="group bg-white rounded-xl shadow-sm">
+									<summary className="cursor-pointer p-6 text-xl font-bold text-[#23494E] flex justify-between items-center gap-4">
+										<h3>{f.q}</h3>
+										<ChevronDown
+											className="w-6 h-6 shrink-0 text-[#C68A3B] transition-transform group-open:rotate-180"
+											aria-hidden="true"
+										/>
+									</summary>
+									<p className="px-6 pb-6 text-lg text-gray-700 leading-relaxed">{f.a}</p>
+								</details>
+							))}
+						</div>
+					</section>
+				)}
+
+				{(service || siblings.length > 0) && (
+					<section aria-labelledby="more" className="mb-10">
+						<h2 id="more" className="text-2xl md:text-3xl font-bold text-[#23494E] mb-5">
+							עוד בנושא
+						</h2>
+						<div className="grid gap-4">
+							{service && (
+								<Link
+									to={`/${service.slug}`}
+									className="group bg-[#C68A3B]/10 rounded-xl p-6 flex gap-4 items-center hover:bg-[#C68A3B]/20 transition-colors">
+									<BookOpen className="w-8 h-8 text-[#C68A3B] shrink-0" aria-hidden="true" />
+									<span className="text-xl font-bold text-[#23494E]">
+										כל המידע על {service.navTitle}
+									</span>
+								</Link>
+							)}
+							{siblings.map((a) => (
+								<Link
+									key={a.slug}
+									to={articlePath(a)}
+									className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow">
+									<span className="text-xl font-bold text-[#23494E] group-hover:text-[#C68A3B]">
+										{a.title}
+									</span>
+								</Link>
+							))}
+						</div>
+					</section>
+				)}
+
+				<p className="text-sm text-gray-500">
+					המידע במאמר הוא כללי ואינו מחליף ייעוץ משפטי אישי. החוקים והסכומים משתנים מעת לעת,
+					וכל מקרה נבדק לפי הנסיבות שלו.
+				</p>
+			</article>
+		</>
+	);
+}

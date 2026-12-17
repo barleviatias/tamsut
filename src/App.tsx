@@ -7,8 +7,11 @@ import ServicePage from './pages/ServicePage';
 import AboutPage from './pages/AboutPage';
 import AccessibilityPage from './pages/AccessibilityPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ArticlePage from './pages/ArticlePage';
+import ArticlesIndexPage from './pages/ArticlesIndexPage';
 import { initializeGA } from './services/googleAnalytics';
 import { services } from './content/services';
+import { articles } from './content/articles';
 
 // Every URL that is pre-rendered to static HTML at build time.
 export const staticRoutes = [
@@ -16,6 +19,8 @@ export const staticRoutes = [
 	'/about',
 	'/accessibility',
 	...services.map((s) => `/${s.slug}`),
+	'/articles',
+	...articles.map((a) => `/articles/${a.slug}`),
 ];
 
 function App() {
@@ -40,6 +45,8 @@ function App() {
 					<Route index element={<HomePage />} />
 					<Route path="about" element={<AboutPage />} />
 					<Route path="accessibility" element={<AccessibilityPage />} />
+					<Route path="articles" element={<ArticlesIndexPage />} />
+					<Route path="articles/:slug" element={<ArticlePage />} />
 					<Route path=":slug" element={<ServicePage />} />
 					<Route path="*" element={<NotFoundPage />} />
 				</Route>

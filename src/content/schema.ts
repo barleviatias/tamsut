@@ -114,6 +114,28 @@ export const faqSchema = (faq: { q: string; a: string }[]) => ({
 	})),
 });
 
+export const articleSchema = (a: {
+	title: string;
+	metaDescription: string;
+	slug: string;
+	published: string;
+	keywords: string[];
+}) => ({
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: a.title,
+	description: a.metaDescription,
+	url: `${SITE_URL}/articles/${a.slug}`,
+	mainEntityOfPage: `${SITE_URL}/articles/${a.slug}`,
+	datePublished: a.published,
+	dateModified: a.published,
+	inLanguage: 'he',
+	keywords: a.keywords.join(', '),
+	image: `${SITE_URL}/linkImg.jpeg`,
+	author: { '@id': PERSON_ID },
+	publisher: { '@id': OFFICE_ID },
+});
+
 export const serviceSchema = (s: ServicePage) => ({
 	'@context': 'https://schema.org',
 	'@type': 'Service',

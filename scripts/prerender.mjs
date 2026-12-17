@@ -25,6 +25,7 @@ for (const url of staticRoutes) {
 	// Flat files (/about -> about.html): Netlify and most hosts serve /about
 	// from about.html with no trailing-slash redirect, matching the canonical URLs.
 	const file = url === '/' ? path.join(dist, 'index.html') : path.join(dist, `${url.slice(1)}.html`);
+	fs.mkdirSync(path.dirname(file), { recursive: true });
 	fs.writeFileSync(file, page(url));
 	console.log('prerendered', url);
 }
@@ -40,7 +41,7 @@ ${staticRoutes
 		(u) => `  <url>
     <loc>${SITE_URL}${u === '/' ? '/' : u}</loc>
     <lastmod>${today}</lastmod>
-    <priority>${u === '/' ? '1.0' : u === '/accessibility' ? '0.3' : '0.8'}</priority>
+    <priority>${u === '/' ? '1.0' : u === '/accessibility' ? '0.3' : u.startsWith('/articles/') ? '0.6' : '0.8'}</priority>
   </url>`
 	)
 	.join('\n')}

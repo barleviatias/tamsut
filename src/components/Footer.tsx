@@ -55,6 +55,11 @@ export default function Footer() {
 									</Link>
 								</li>
 							))}
+							<li>
+								<Link to="/articles" className="hover:text-[#C68A3B] transition-colors font-bold">
+									מאמרים ומדריכים
+								</Link>
+							</li>
 						</ul>
 					</nav>
 
