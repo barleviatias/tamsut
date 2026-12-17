@@ -7,6 +7,11 @@ export default defineConfig({
 	optimizeDeps: {
 		exclude: ['lucide-react'],
 	},
+	// `vite preview` is only used for local/temporary previews: keep them out of search engines.
+	preview: {
+		port: 4173,
+		headers: { 'X-Robots-Tag': 'noindex, nofollow' },
+	},
 	server: {
 		port: 3000,
 		proxy: {

@@ -1,3 +1,5 @@
+import { serviceSeo } from './services-seo';
+
 // Content for every practice-area page. Each entry becomes its own URL,
 // pre-rendered to static HTML so Google and AI engines can read it.
 // Writing rule: short sentences, everyday words, no promises of results.
@@ -31,6 +33,8 @@ export interface ServicePage {
 	steps: ServiceStep[];
 	faq: ServiceFaq[];
 	related: string[];
+	localPhrase?: string;
+	keyFacts?: string[];
 }
 
 export const categoryNames: Record<ServiceCategory, string> = {
@@ -39,7 +43,7 @@ export const categoryNames: Record<ServiceCategory, string> = {
 	civil: 'משפט אזרחי',
 };
 
-export const services: ServicePage[] = [
+const baseServices: ServicePage[] = [
 	{
 		slug: 'drunk-driving',
 		category: 'traffic',
@@ -705,6 +709,21 @@ export const services: ServicePage[] = [
 		related: ['small-claims', 'debt-collection-insolvency'],
 	},
 ];
+
+// Merge in the search-driven additions (titles, keywords, facts, extra FAQ).
+export const services: ServicePage[] = baseServices.map((s) => {
+	const seo = serviceSeo[s.slug];
+	if (!seo) return s;
+	return {
+		...s,
+		metaTitle: seo.metaTitle,
+		metaDescription: seo.metaDescription,
+		keywords: [...new Set([...s.keywords, ...seo.keywords])],
+		localPhrase: seo.localPhrase,
+		keyFacts: seo.keyFacts,
+		faq: [...s.faq, ...seo.extraFaq],
+	};
+});
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 

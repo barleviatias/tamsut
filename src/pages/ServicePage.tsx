@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import NotFoundPage from './NotFoundPage';
-import { CheckCircle, ChevronDown, MessageCircle, Phone, Star } from 'lucide-react';
+import { CheckCircle, ChevronDown, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import SEO from '../components/SEO';
 import { serviceIcons } from '../components/serviceIcons';
 import { business } from '../config/business';
@@ -143,6 +143,23 @@ export default function ServicePage() {
 					</div>
 				</section>
 
+				{/* Key facts: short, quotable statements */}
+				{service.keyFacts && service.keyFacts.length > 0 && (
+					<section aria-labelledby="facts" className="bg-[#23494E]/5 rounded-2xl p-8 md:p-10 border border-[#23494E]/10">
+						<SectionTitle>
+							<span id="facts">חשוב לדעת</span>
+						</SectionTitle>
+						<ul className="space-y-4">
+							{service.keyFacts.map((fact) => (
+								<li key={fact} className="flex items-start gap-3 text-lg md:text-xl text-gray-800 leading-relaxed">
+									<span className="mt-2.5 w-2.5 h-2.5 rounded-full bg-[#C68A3B] shrink-0" aria-hidden="true" />
+									<span>{fact}</span>
+								</li>
+							))}
+						</ul>
+					</section>
+				)}
+
 				{/* When to call */}
 				<section aria-labelledby="when" className="bg-white rounded-2xl shadow-sm p-8 md:p-10 border-r-4 border-[#C68A3B]">
 					<SectionTitle>
@@ -205,6 +222,25 @@ export default function ServicePage() {
 					</p>
 					<div className="flex justify-center">
 						<CallButtons dark />
+					</div>
+				</section>
+
+				{/* Local service area (GEO) */}
+				<section aria-labelledby="area" className="bg-white rounded-2xl shadow-sm p-8 md:p-10 flex gap-5 items-start">
+					<MapPin className="w-10 h-10 text-[#C68A3B] shrink-0" aria-hidden="true" />
+					<div>
+						<h2 id="area" className="text-2xl md:text-3xl font-bold text-[#23494E] mb-3">
+							שירות בצפון ובכל הארץ
+						</h2>
+						<p className="text-lg text-gray-800 leading-relaxed">
+							עורך דין {service.localPhrase ?? service.navTitle} ביקנעם, בחיפה, בקריות,
+							בעפולה, בנצרת, בחדרה, בזכרון יעקב, בכרמיאל ובכל הצפון. אני מגיע גם למרכז
+							ולכל הארץ לפי הצורך, וזמין 24/7 בטלפון{' '}
+							<a href={business.phoneHref} className="font-bold text-[#23494E] underline" dir="ltr">
+								{business.phoneDisplay}
+							</a>
+							.
+						</p>
 					</div>
 				</section>
 
