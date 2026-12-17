@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { areas } from '../content/areas';
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import { business } from '../config/business';
 import { servicesByCategory } from '../content/services';
@@ -34,6 +35,13 @@ export default function Footer() {
 								<li key={s.slug}>
 									<Link to={`/${s.slug}`} className="hover:text-[#C68A3B] transition-colors">
 										{s.navTitle}
+									</Link>
+								</li>
+							))}
+							{areas.map((a) => (
+								<li key={a.slug}>
+									<Link to={`/${a.slug}`} className="hover:text-[#C68A3B] transition-colors">
+										{a.navTitle}
 									</Link>
 								</li>
 							))}

@@ -11,6 +11,8 @@ import ArticlePage from './pages/ArticlePage';
 import ArticlesIndexPage from './pages/ArticlesIndexPage';
 import SitemapPage from './pages/SitemapPage';
 import LegalPage from './pages/LegalPage';
+import AreaPage from './pages/AreaPage';
+import { areas } from './content/areas';
 import { initializeGA } from './services/googleAnalytics';
 import { services } from './content/services';
 import { articles } from './content/articles';
@@ -24,6 +26,7 @@ export const staticRoutes = [
 	'/privacy',
 	'/terms',
 	'/editorial-policy',
+	...areas.map((a) => `/${a.slug}`),
 	...services.map((s) => `/${s.slug}`),
 	'/articles',
 	...articles.map((a) => `/articles/${a.slug}`),
@@ -55,6 +58,9 @@ function App() {
 					<Route path="sitemap" element={<SitemapPage />} />
 					<Route path="privacy" element={<LegalPage slug="privacy" />} />
 					<Route path="terms" element={<LegalPage slug="terms" />} />
+					{areas.map((a) => (
+						<Route key={a.slug} path={a.slug} element={<AreaPage slug={a.slug} />} />
+					))}
 					<Route path="editorial-policy" element={<LegalPage slug="editorial-policy" />} />
 					<Route path="articles/:slug" element={<ArticlePage />} />
 					<Route path=":slug" element={<ServicePage />} />

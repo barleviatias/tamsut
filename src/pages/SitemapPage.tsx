@@ -3,6 +3,7 @@ import SEO from '../components/SEO';
 import { services } from '../content/services';
 import { articlePath, articlesForService } from '../content/articles';
 import { breadcrumbSchema } from '../content/schema';
+import { areas } from '../content/areas';
 
 // Human-readable site map: every page on the site, grouped by practice area.
 export default function SitemapPage() {
@@ -30,6 +31,14 @@ export default function SitemapPage() {
 					<li><Link className="hover:text-[#C68A3B]" to="/terms">תנאי שימוש</Link></li>
 					<li><Link className="hover:text-[#C68A3B]" to="/editorial-policy">מדיניות תוכן</Link></li>
 				</ul>
+				<div className="mb-12">
+					<h2 className="text-2xl font-bold text-[#C68A3B] mb-4">לפי אזור</h2>
+					<ul className="flex flex-wrap gap-x-8 gap-y-2 text-lg">
+						{areas.map((a) => (
+							<li key={a.slug}><Link className="hover:text-[#C68A3B]" to={`/${a.slug}`}>{a.navTitle}</Link></li>
+						))}
+					</ul>
+				</div>
 				{groups.map(([cat, label]) => (
 					<div key={cat} className="mb-12">
 						<h2 className="text-2xl font-bold text-[#C68A3B] mb-6">{label}</h2>
