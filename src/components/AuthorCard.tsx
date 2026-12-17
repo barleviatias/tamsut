@@ -20,7 +20,10 @@ export default function AuthorCard() {
 				</video>
 			) : (
 				<img
-					src="/assets/images/tomer.jpg"
+					src="/assets/images/tomer-400.webp"
+					width="160"
+					height="160"
+					decoding="async"
 					alt="עו״ד תומר תמסות"
 					loading="lazy"
 					className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover object-top shadow-md shrink-0 border-4 border-[#C68A3B]/30"

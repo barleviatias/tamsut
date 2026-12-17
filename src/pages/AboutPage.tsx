@@ -64,7 +64,11 @@ export default function AboutPage() {
 						</p>
 					</div>
 					<img
-						src="/assets/images/tomer.jpg"
+						src="/assets/images/tomer-800.webp"
+						srcSet="/assets/images/tomer-400.webp 400w, /assets/images/tomer-800.webp 800w"
+						sizes="(min-width: 768px) 448px, 100vw"
+						fetchPriority="high"
+						decoding="async"
 						alt='עו"ד תומר תמסות'
 						className="w-full max-w-md mx-auto rounded-2xl shadow-2xl"
 						width="600"

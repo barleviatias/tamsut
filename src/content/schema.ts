@@ -15,7 +15,7 @@ export const personSchema = {
 	jobTitle: 'עורך דין',
 	description:
 		'עורך דין, תובע משטרתי לשעבר לתעבורה, יוצא המשטרה הצבאית שבה שימש חוקר-בוחן תאונות דרכים ורכז מודיעין. מייצג בדיני תעבורה, ביטוח לאומי, משרד הביטחון, נזיקין, הוצאה לפועל, תביעות קטנות וחוזים.',
-	image: `${SITE_URL}/assets/images/tomer.jpg`,
+	image: `${SITE_URL}/assets/images/tomer-800.jpg`,
 	url: `${SITE_URL}/about`,
 	worksFor: { '@id': OFFICE_ID },
 	knowsLanguage: ['he'],

@@ -18,7 +18,7 @@ export const business = {
 	hours: 'זמין 24/7, כל ימות השבוע',
 	/** Short intro video of Tomer (e.g. '/assets/video/intro.mp4'). Empty = video block hidden. */
 	introVideo: '',
-	introVideoPoster: '/assets/images/tomer.jpg',
+	introVideoPoster: '/assets/images/tomer-800.jpg',
 	city: 'יקנעם',
 	region: 'יקנעם, חיפה והצפון, בפריסה ארצית',
 	areaServed: [

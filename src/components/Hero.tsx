@@ -34,7 +34,11 @@ const Hero: React.FC = () => {
 							<div className="relative z-10 h-full">
 								<div className="w-full h-full overflow-hidden md:rounded-t-[5rem]">
 									<img
-										src="/assets/images/tomer-no-bg.png"
+										src="/assets/images/tomer-hero-800.webp"
+										srcSet="/assets/images/tomer-hero-500.webp 500w, /assets/images/tomer-hero-800.webp 800w"
+										sizes="(min-width: 768px) 50vw, 100vw"
+										fetchPriority="high"
+										decoding="async"
 										alt={`${siteText.company.name} - ${siteText.company.tagline}`}
 										className="w-full h-full object-cover object-top scale-110"
 										style={{ maxHeight: '90vh' }}

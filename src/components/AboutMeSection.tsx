@@ -22,7 +22,13 @@ export default function AboutMeSection() {
 							viewport={{ once: true }}
 							transition={{ duration: 0.8 }}>
 							<img
-								src="/assets/images/tomer.jpg"
+								src="/assets/images/tomer-800.webp"
+								srcSet="/assets/images/tomer-400.webp 400w, /assets/images/tomer-800.webp 800w"
+								sizes="(min-width: 768px) 50vw, 100vw"
+								loading="lazy"
+								decoding="async"
+								width="800"
+								height="1114"
 								alt="תומר תמסות"
 								className="w-full h-auto rounded-lg shadow-xl"
 							/>
