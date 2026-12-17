@@ -130,7 +130,7 @@ export default function Footer() {
 				</p>
 				<div className="border-t border-white/15 mt-6 pt-6 flex flex-col md:flex-row gap-4 justify-between items-center text-sm text-gray-300">
 					<p>© {new Date().getFullYear()} כל הזכויות שמורות למשרד עו"ד תומר תמסות</p>
-					<div className="flex gap-6">
+					<div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
 						<Link to="/about" className="hover:text-[#C68A3B]">
 							אודות
 						</Link>
@@ -139,6 +139,15 @@ export default function Footer() {
 						</Link>
 						<Link to="/sitemap" className="hover:text-[#C68A3B]">
 							מפת האתר
+						</Link>
+						<Link to="/privacy" className="hover:text-[#C68A3B]">
+							מדיניות פרטיות
+						</Link>
+						<Link to="/terms" className="hover:text-[#C68A3B]">
+							תנאי שימוש
+						</Link>
+						<Link to="/editorial-policy" className="hover:text-[#C68A3B]">
+							מדיניות תוכן
 						</Link>
 					</div>
 				</div>
