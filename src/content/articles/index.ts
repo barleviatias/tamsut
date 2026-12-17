@@ -11,7 +11,8 @@ const expansions = { ...mainExpansions, ...otherExpansions };
 // Extra sections go before the closing section of each article; extra FAQs are appended.
 const expand = (a: Article): Article => {
 	const x = expansions[a.slug];
-	a = { ...a, voice: voices[a.slug] };
+	// First-person notes are off for now (user's request); voices.ts is kept to switch back on.
+	void voices;
 	if (!x) return a;
 	const last = a.sections.length - 1;
 	return {
