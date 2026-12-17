@@ -2,10 +2,26 @@ import type { Article } from './types';
 import { trafficArticles } from './traffic';
 import { rightsArticles } from './rights';
 import { civilArticles } from './civil';
+import { mainExpansions } from './expansions-main';
+import { otherExpansions } from './expansions-other';
+
+const expansions = { ...mainExpansions, ...otherExpansions };
+
+// Extra sections go before the closing section of each article; extra FAQs are appended.
+const expand = (a: Article): Article => {
+	const x = expansions[a.slug];
+	if (!x) return a;
+	const last = a.sections.length - 1;
+	return {
+		...a,
+		sections: [...a.sections.slice(0, last), ...x.sections, a.sections[last]],
+		faq: [...a.faq, ...(x.faq ?? [])],
+	};
+};
 
 export type { Article } from './types';
 
-export const articles: Article[] = [...trafficArticles, ...rightsArticles, ...civilArticles];
+export const articles: Article[] = [...trafficArticles, ...rightsArticles, ...civilArticles].map(expand);
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 

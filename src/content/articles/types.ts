@@ -4,6 +4,11 @@ export interface ArticleSection {
 	bullets?: string[];
 }
 
+export interface ArticleExpansion {
+	sections: ArticleSection[];
+	faq?: { q: string; a: string }[];
+}
+
 export interface Article {
 	slug: string;
 	/** Practice-area page this article belongs to. */

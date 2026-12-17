@@ -125,6 +125,7 @@ export const articleSchema = (
 		keywords: string[];
 		serviceSlug: string;
 		sections: { h2: string; paragraphs?: string[]; bullets?: string[] }[];
+		faq: { q: string; a: string }[];
 	},
 	section?: string
 ) => ({
@@ -139,7 +140,7 @@ export const articleSchema = (
 	inLanguage: 'he-IL',
 	abstract: a.summary,
 	articleSection: section,
-	wordCount: [a.summary, ...a.sections.flatMap((s) => [s.h2, ...(s.paragraphs ?? []), ...(s.bullets ?? [])])]
+	wordCount: [a.summary, ...a.sections.flatMap((s) => [s.h2, ...(s.paragraphs ?? []), ...(s.bullets ?? [])]), ...a.faq.flatMap((f) => [f.q, f.a])]
 		.join(' ')
 		.split(/\s+/).length,
 	about: { '@type': 'Service', name: section, url: `${SITE_URL}/${a.serviceSlug}` },
