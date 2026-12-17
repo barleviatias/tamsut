@@ -1,0 +1,56 @@
+import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
+import { services } from '../content/services';
+import { articlePath, articlesForService } from '../content/articles';
+import { breadcrumbSchema } from '../content/schema';
+
+// Human-readable site map: every page on the site, grouped by practice area.
+export default function SitemapPage() {
+	const groups: [string, string][] = [
+		['traffic', 'דיני תעבורה'],
+		['rights', 'זכויות: ביטוח לאומי ומשרד הביטחון'],
+		['civil', 'נזיקין ואזרחי'],
+	];
+	return (
+		<>
+			<SEO
+				title="מפת האתר | עו״ד תומר תמסות - משרד עורכי דין"
+				description="כל הדפים והמאמרים באתר של עו״ד תומר תמסות, לפי תחומים: תעבורה, ביטוח לאומי, משרד הביטחון, נזיקין, הוצאה לפועל, תביעות קטנות וחוזים."
+				path="/sitemap"
+				jsonLd={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'מפת האתר', path: '/sitemap' }])]}
+			/>
+			<section className="container mx-auto px-4 py-16 max-w-5xl">
+				<h1 className="text-4xl font-bold text-[#23494E] mb-10">מפת האתר</h1>
+				<ul className="flex flex-wrap gap-x-8 gap-y-2 mb-12 text-lg">
+					<li><Link className="hover:text-[#C68A3B]" to="/">דף הבית</Link></li>
+					<li><Link className="hover:text-[#C68A3B]" to="/about">אודות</Link></li>
+					<li><Link className="hover:text-[#C68A3B]" to="/articles">כל המאמרים</Link></li>
+					<li><Link className="hover:text-[#C68A3B]" to="/accessibility">הצהרת נגישות</Link></li>
+				</ul>
+				{groups.map(([cat, label]) => (
+					<div key={cat} className="mb-12">
+						<h2 className="text-2xl font-bold text-[#C68A3B] mb-6">{label}</h2>
+						<div className="grid md:grid-cols-2 gap-8">
+							{services
+								.filter((s) => s.category === cat)
+								.map((s) => (
+									<div key={s.slug}>
+										<h3 className="text-xl font-bold text-[#23494E] mb-2">
+											<Link className="hover:text-[#C68A3B]" to={`/${s.slug}`}>{s.h1}</Link>
+										</h3>
+										<ul className="space-y-1 pr-4 list-disc marker:text-[#C68A3B]">
+											{articlesForService(s.slug).map((a) => (
+												<li key={a.slug}>
+													<Link className="hover:text-[#C68A3B]" to={articlePath(a)}>{a.title}</Link>
+												</li>
+											))}
+										</ul>
+									</div>
+								))}
+						</div>
+					</div>
+				))}
+			</section>
+		</>
+	);
+}

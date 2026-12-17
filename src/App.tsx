@@ -9,6 +9,7 @@ import AccessibilityPage from './pages/AccessibilityPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ArticlePage from './pages/ArticlePage';
 import ArticlesIndexPage from './pages/ArticlesIndexPage';
+import SitemapPage from './pages/SitemapPage';
 import { initializeGA } from './services/googleAnalytics';
 import { services } from './content/services';
 import { articles } from './content/articles';
@@ -18,6 +19,7 @@ export const staticRoutes = [
 	'/',
 	'/about',
 	'/accessibility',
+	'/sitemap',
 	...services.map((s) => `/${s.slug}`),
 	'/articles',
 	...articles.map((a) => `/articles/${a.slug}`),
@@ -46,6 +48,7 @@ function App() {
 					<Route path="about" element={<AboutPage />} />
 					<Route path="accessibility" element={<AccessibilityPage />} />
 					<Route path="articles" element={<ArticlesIndexPage />} />
+					<Route path="sitemap" element={<SitemapPage />} />
 					<Route path="articles/:slug" element={<ArticlePage />} />
 					<Route path=":slug" element={<ServicePage />} />
 					<Route path="*" element={<NotFoundPage />} />

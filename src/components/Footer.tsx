@@ -137,6 +137,9 @@ export default function Footer() {
 						<Link to="/accessibility" className="hover:text-[#C68A3B]">
 							הצהרת נגישות
 						</Link>
+						<Link to="/sitemap" className="hover:text-[#C68A3B]">
+							מפת האתר
+						</Link>
 					</div>
 				</div>
 				<p className="text-xs text-gray-400 mt-4 text-center md:text-right">
