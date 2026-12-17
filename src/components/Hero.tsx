@@ -1,22 +1,30 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { siteText } from '../config';
 
 
 const Hero: React.FC = () => {
+	// Gentle parallax: the photo drifts down and the text lifts and fades as you scroll past.
+	const ref = useRef<HTMLElement>(null);
+	const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+	const imgY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+	const textY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+	const textOpacity = useTransform(scrollYProgress, [0.2, 1], [1, 0.2]);
+	const blobsY = useTransform(scrollYProgress, [0, 1], [0, 160]);
 	return (
 		<section
+			ref={ref}
 			className="relative bg-[#23494E] text-white overflow-hidden min-h-[90vh]"
 			aria-label="ייצוג מקצועי בתיקי תעבורה">
 			{/* Background decorative elements */}
 			<div className="absolute inset-0" aria-hidden="true">
 				<div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#23494E] to-[#1a363a] opacity-90"></div>
-				<div className="absolute top-0 left-0 w-full h-full">
+				<motion.div className="absolute top-0 left-0 w-full h-full" style={{ y: blobsY }}>
 					<div className="absolute top-1/4 right-1/4 w-72 h-72 bg-[#C68A3B] rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
 					<div className="absolute top-1/3 left-1/4 w-72 h-72 bg-[#8CAE9D] rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
 					<div className="absolute bottom-1/4 right-1/3 w-72 h-72 bg-[#C5BFAD] rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
-				</div>
+				</motion.div>
 			</div>
 
 			<div className="container mx-auto px-4 pt-12 sm:pt-20 relative z-10 items-end">
@@ -26,7 +34,7 @@ const Hero: React.FC = () => {
 						initial={{ opacity: 0, x: 50 }}
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: 0.8 }}>
-						<div className="relative h-full">
+						<motion.div className="relative h-full" style={{ y: imgY }}>
 							{/* Blob shape container */}
 							<div
 								className="absolute inset-0 bg-gradient-to-br from-[#C68A3B]/30 to-[#23494E]/30 rounded-t-[3rem] md:rounded-t-[5rem]"
@@ -54,7 +62,7 @@ const Hero: React.FC = () => {
 							<div
 								className="absolute -bottom-4 -left-4 w-48 h-48 bg-[#8CAE9D]/20 rounded-full blur-lg"
 								aria-hidden="true"></div>
-						</div>
+						</motion.div>
 					</motion.div>
 
 					<motion.div
@@ -62,6 +70,7 @@ const Hero: React.FC = () => {
 						initial={{ opacity: 0, x: -50 }}
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: 0.8 }}>
+						<motion.div style={{ y: textY, opacity: textOpacity }}>
 						<h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 sm:mb-8 leading-tight">
 							{siteText.hero.title} <br />
 							<span className="text-[#C68A3B]">{siteText.hero.subtitle}</span>
@@ -78,6 +87,7 @@ const Hero: React.FC = () => {
 							{siteText.hero.cta}
 							<ArrowLeft className="h-6 w-6" aria-hidden="true" />
 						</motion.a>
+						</motion.div>
 					</motion.div>
 				</div>
 			</div>

@@ -7,6 +7,7 @@ import ContactForm from './ContactForm';
 import FloatingWhatsAppButton from './FloatingWhatsAppButton';
 import MobileCallBar from './MobileCallBar';
 import AccessibilityMenu from './AccessibilityMenu';
+import ScrollEffects from './ScrollEffects';
 import { installContactClickTracking, trackPageView } from '../services/googleAnalytics';
 
 function ScrollManager() {
@@ -44,6 +45,7 @@ export default function Layout() {
 	return (
 		<MotionConfig reducedMotion="user">
 			<ScrollManager />
+			<ScrollEffects />
 			<a href="#main" className="skip-link">
 				דילוג לתוכן הראשי
 			</a>
