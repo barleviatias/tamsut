@@ -16,7 +16,8 @@ export default function FloatingWhatsAppButton() {
 			target="_blank"
 			rel="noopener noreferrer"
 			onClick={handleWhatsAppClick}
-			className="fixed bottom-8 right-8 z-50"
+			aria-label="שליחת הודעה בוואטסאפ"
+			className="hidden md:block fixed bottom-8 right-8 z-50"
 			initial={{ opacity: 0, scale: 0.8, x: 20 }}
 			animate={{ opacity: 1, scale: 1, x: 0 }}
 			transition={{ duration: 0.5, delay: 1 }}

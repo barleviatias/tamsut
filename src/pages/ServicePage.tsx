@@ -1,0 +1,267 @@
+import { Link, useParams } from 'react-router-dom';
+import NotFoundPage from './NotFoundPage';
+import { CheckCircle, ChevronDown, MessageCircle, Phone, Star } from 'lucide-react';
+import SEO from '../components/SEO';
+import { serviceIcons } from '../components/serviceIcons';
+import { business } from '../config/business';
+import { categoryNames, getService } from '../content/services';
+import {
+	breadcrumbSchema,
+	faqSchema,
+	officeSchema,
+	serviceSchema,
+} from '../content/schema';
+import { trackPhoneCall, trackWhatsAppClick } from '../services/googleAnalytics';
+
+export function CallButtons({ dark = false }: { dark?: boolean }) {
+	return (
+		<div className="flex flex-col sm:flex-row gap-4">
+			<a
+				href={business.phoneHref}
+				onClick={() => trackPhoneCall()}
+				className="inline-flex items-center justify-center gap-3 bg-[#C68A3B] text-white px-8 py-4 rounded-lg text-xl font-bold hover:bg-[#B07A2A] transition-colors shadow-lg">
+				<Phone className="w-6 h-6" aria-hidden="true" />
+				<span>
+					התקשרו: <span dir="ltr">{business.phoneDisplay}</span>
+				</span>
+			</a>
+			<a
+				href={business.whatsappLink}
+				target="_blank"
+				rel="noopener noreferrer"
+				onClick={() => trackWhatsAppClick()}
+				className={`inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg text-xl font-bold transition-colors border-2 ${
+					dark
+						? 'border-white text-white hover:bg-white hover:text-[#23494E]'
+						: 'border-[#23494E] text-[#23494E] hover:bg-[#23494E] hover:text-white'
+				}`}>
+				<MessageCircle className="w-6 h-6" aria-hidden="true" />
+				כתבו לי בוואטסאפ
+			</a>
+		</div>
+	);
+}
+
+function SectionTitle({ children }: { children: React.ReactNode }) {
+	return (
+		<h2 className="text-3xl md:text-4xl font-bold text-[#23494E] mb-6 flex items-center gap-3">
+			<span className="w-10 h-1 bg-[#C68A3B] rounded-full inline-block" aria-hidden="true" />
+			{children}
+		</h2>
+	);
+}
+
+export default function ServicePage() {
+	const { slug = '' } = useParams();
+	const service = getService(slug);
+	if (!service) return <NotFoundPage />;
+
+	const Icon = serviceIcons[service.icon];
+	const path = `/${service.slug}`;
+	const related = service.related.map(getService).filter(Boolean);
+
+	return (
+		<>
+			<SEO
+				title={service.metaTitle}
+				description={service.metaDescription}
+				keywords={service.keywords.join(', ')}
+				path={path}
+				jsonLd={[
+					officeSchema,
+					serviceSchema(service),
+					faqSchema(service.faq),
+					breadcrumbSchema([
+						{ name: 'דף הבית', path: '/' },
+						{ name: service.navTitle, path },
+					]),
+				]}
+			/>
+
+			{/* Hero band */}
+			<section className="relative bg-[#23494E] text-white overflow-hidden">
+				<div
+					className="absolute -top-24 -left-24 w-80 h-80 bg-[#C68A3B]/20 rounded-full blur-3xl"
+					aria-hidden="true"
+				/>
+				<div
+					className="absolute -bottom-24 right-1/4 w-80 h-80 bg-[#8CAE9D]/20 rounded-full blur-3xl"
+					aria-hidden="true"
+				/>
+				<div className="container mx-auto px-4 py-12 md:py-20 relative">
+					<nav aria-label="פירורי לחם" className="text-sm text-gray-300 mb-6">
+						<ol className="flex flex-wrap gap-2">
+							<li>
+								<Link to="/" className="hover:text-[#C68A3B] underline-offset-4 hover:underline">
+									דף הבית
+								</Link>
+							</li>
+							<li aria-hidden="true">/</li>
+							<li>{categoryNames[service.category]}</li>
+							<li aria-hidden="true">/</li>
+							<li aria-current="page" className="text-white">
+								{service.navTitle}
+							</li>
+						</ol>
+					</nav>
+					<div className="max-w-3xl">
+						{Icon && (
+							<Icon className="w-14 h-14 text-[#C68A3B] mb-5" aria-hidden="true" />
+						)}
+						<h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+							{service.h1}
+						</h1>
+						<p className="text-xl md:text-2xl text-gray-200 leading-relaxed mb-8">
+							{service.subtitle}
+						</p>
+						<CallButtons dark />
+						<p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-300">
+							<span>ייעוץ ראשוני ללא עלות · {business.hours}</span>
+							<a
+								href={business.googleProfile}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center gap-1 hover:text-white">
+								<Star className="w-4 h-4 fill-[#C68A3B] text-[#C68A3B]" aria-hidden="true" />
+								{business.googleRating} בגוגל ({business.googleReviewCount} ביקורות)
+							</a>
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<div className="container mx-auto px-4 py-14 md:py-20 space-y-16 max-w-4xl">
+				{/* In plain words */}
+				<section aria-labelledby="intro">
+					<SectionTitle>
+						<span id="intro">במילים פשוטות</span>
+					</SectionTitle>
+					<div className="space-y-5 text-xl leading-relaxed text-gray-800">
+						{service.intro.map((p, i) => (
+							<p key={i}>{p}</p>
+						))}
+					</div>
+				</section>
+
+				{/* When to call */}
+				<section aria-labelledby="when" className="bg-white rounded-2xl shadow-sm p-8 md:p-10 border-r-4 border-[#C68A3B]">
+					<SectionTitle>
+						<span id="when">מתי כדאי לפנות אליי?</span>
+					</SectionTitle>
+					<ul className="space-y-4">
+						{service.whenToCall.map((item) => (
+							<li key={item} className="flex items-start gap-3 text-xl text-gray-800">
+								<CheckCircle className="w-7 h-7 text-[#C68A3B] shrink-0 mt-0.5" aria-hidden="true" />
+								<span>{item}</span>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				{/* How I help */}
+				<section aria-labelledby="help">
+					<SectionTitle>
+						<span id="help">איך אני עוזר לך</span>
+					</SectionTitle>
+					<ul className="grid md:grid-cols-2 gap-4">
+						{service.howIHelp.map((item) => (
+							<li key={item} className="bg-white rounded-xl p-6 shadow-sm text-lg text-gray-800 leading-relaxed">
+								{item}
+							</li>
+						))}
+					</ul>
+				</section>
+
+				{/* Steps */}
+				<section aria-labelledby="steps">
+					<SectionTitle>
+						<span id="steps">מה עושים עכשיו? {service.steps.length} צעדים פשוטים</span>
+					</SectionTitle>
+					<ol className="space-y-5">
+						{service.steps.map((step, i) => (
+							<li key={step.title} className="flex gap-5 items-start bg-white rounded-xl p-6 shadow-sm">
+								<span
+									className="shrink-0 w-12 h-12 rounded-full bg-[#23494E] text-white text-2xl font-bold flex items-center justify-center"
+									aria-hidden="true">
+									{i + 1}
+								</span>
+								<div>
+									<h3 className="text-2xl font-bold text-[#23494E] mb-1">
+										<span className="sr-only">צעד {i + 1}: </span>
+										{step.title}
+									</h3>
+									<p className="text-lg text-gray-700 leading-relaxed">{step.text}</p>
+								</div>
+							</li>
+						))}
+					</ol>
+				</section>
+
+				{/* Mid CTA */}
+				<section className="bg-[#23494E] text-white rounded-2xl p-8 md:p-12 text-center">
+					<p className="text-2xl md:text-3xl font-bold mb-2">רוצה לדבר עכשיו?</p>
+					<p className="text-lg text-gray-200 mb-8">
+						שיחה ראשונה בלי עלות ובלי התחייבות. אני עונה בעצמי, 24/7.
+					</p>
+					<div className="flex justify-center">
+						<CallButtons dark />
+					</div>
+				</section>
+
+				{/* FAQ */}
+				<section aria-labelledby="faq">
+					<SectionTitle>
+						<span id="faq">שאלות נפוצות</span>
+					</SectionTitle>
+					<div className="space-y-4">
+						{service.faq.map((f) => (
+							<details key={f.q} className="group bg-white rounded-xl shadow-sm">
+								<summary className="cursor-pointer p-6 text-xl font-bold text-[#23494E] flex justify-between items-center gap-4">
+									<h3>{f.q}</h3>
+									<ChevronDown
+										className="w-6 h-6 shrink-0 text-[#C68A3B] transition-transform group-open:rotate-180"
+										aria-hidden="true"
+									/>
+								</summary>
+								<p className="px-6 pb-6 text-lg text-gray-700 leading-relaxed">{f.a}</p>
+							</details>
+						))}
+					</div>
+				</section>
+
+				{/* Related */}
+				{related.length > 0 && (
+					<section aria-labelledby="related">
+						<SectionTitle>
+							<span id="related">אולי יעניין אותך גם</span>
+						</SectionTitle>
+						<div className="grid md:grid-cols-2 gap-5">
+							{related.map((r) => {
+								const RIcon = serviceIcons[r!.icon];
+								return (
+									<Link
+										key={r!.slug}
+										to={`/${r!.slug}`}
+										className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow flex gap-4 items-start">
+										{RIcon && <RIcon className="w-10 h-10 text-[#C68A3B] shrink-0" aria-hidden="true" />}
+										<div>
+											<h3 className="text-xl font-bold text-[#23494E] group-hover:text-[#C68A3B] mb-1">
+												{r!.navTitle}
+											</h3>
+											<p className="text-gray-700">{r!.cardText}</p>
+										</div>
+									</Link>
+								);
+							})}
+						</div>
+					</section>
+				)}
+
+				<p className="text-sm text-gray-500">
+					המידע בעמוד זה הוא כללי, ואינו מחליף ייעוץ משפטי אישי. כל מקרה נבדק לפי
+					הנסיבות שלו.
+				</p>
+			</div>
+		</>
+	);
+}

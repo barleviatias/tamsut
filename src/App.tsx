@@ -1,26 +1,26 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import SEO from './components/SEO';
-import VisionSection from './components/VisionSection';
-import AdvantagesSection from './components/AdvantagesSection';
-import ServicesSection from './components/ServicesSection';
-import TestimonialsSection from './components/TestimonialsSection';
-import AboutMeSection from './components/AboutMeSection';
-import ContactForm from './components/ContactForm';
-import Footer from './components/Footer';
-import FloatingWhatsAppButton from './components/FloatingWhatsAppButton';
+import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
+import ServicePage from './pages/ServicePage';
+import AboutPage from './pages/AboutPage';
+import AccessibilityPage from './pages/AccessibilityPage';
+import NotFoundPage from './pages/NotFoundPage';
 import { initializeGA } from './services/googleAnalytics';
+import { services } from './content/services';
+
+// Every URL that is pre-rendered to static HTML at build time.
+export const staticRoutes = [
+	'/',
+	'/about',
+	'/accessibility',
+	...services.map((s) => `/${s.slug}`),
+];
 
 function App() {
-	// Initialize Google Analytics when the app loads
 	useEffect(() => {
-		// Initialize GA after scripts are loaded
-		const timer = setTimeout(() => {
-			initializeGA();
-		}, 100);
-
+		const timer = setTimeout(() => initializeGA(), 100);
 		return () => clearTimeout(timer);
 	}, []);
 
@@ -35,29 +35,15 @@ function App() {
 				defer: false,
 				appendTo: 'head',
 			}}>
-			<>
-				<SEO />
-				{/* Google Tag Manager (noscript) - BODY */}
-				<noscript>
-					<iframe
-						src="https://www.googletagmanager.com/ns.html?id=GTM-PDJP4NWF"
-						height="0"
-						width="0"
-						style={{ display: 'none', visibility: 'hidden' }}></iframe>
-				</noscript>
-				<div className="min-h-screen bg-[#F8EFE5]">
-					<Header />
-					<Hero />
-					<VisionSection />
-					<ServicesSection />
-					<AdvantagesSection />
-					<TestimonialsSection />
-					<AboutMeSection />
-					<ContactForm />
-					<Footer />
-					<FloatingWhatsAppButton />
-				</div>
-			</>
+			<Routes>
+				<Route element={<Layout />}>
+					<Route index element={<HomePage />} />
+					<Route path="about" element={<AboutPage />} />
+					<Route path="accessibility" element={<AccessibilityPage />} />
+					<Route path=":slug" element={<ServicePage />} />
+					<Route path="*" element={<NotFoundPage />} />
+				</Route>
+			</Routes>
 		</GoogleReCaptchaProvider>
 	);
 }

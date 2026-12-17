@@ -1,20 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tamsut-law.co.il/</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://tamsut-law.co.il/assets/images/og-image.jpg</image:loc>
-      <image:title>תומר תמסות - משרד עורכי דין לתעבורה</image:title>
-      <image:caption>עורך דין המתמחה בייצוג נהגים בבתי משפט לתעבורה</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://tamsut-law.co.il/assets/images/logo.png</image:loc>
-      <image:title>לוגו תומר תמסות</image:title>
-      <image:caption>לוגו משרד עורכי דין תומר תמסות</image:caption>
-    </image:image>
   </url>
-</urlset> 
+  <url>
+    <loc>https://tamsut-law.co.il/about</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/accessibility</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/drunk-driving</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/driving-while-disqualified</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/license-suspension</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/national-insurance</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/ministry-of-defense</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/personal-injury</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/debt-collection-insolvency</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/small-claims</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tamsut-law.co.il/contracts</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+</urlset>

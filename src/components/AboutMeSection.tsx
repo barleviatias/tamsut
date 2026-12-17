@@ -1,6 +1,7 @@
 import React from 'react';
 import { Scale, Shield, UserCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 export default function AboutMeSection() {
 	return (
@@ -45,7 +46,11 @@ export default function AboutMeSection() {
 							<p className="text-lg text-gray-700 leading-relaxed mb-6">
 								המשרד בהובלתו מעניק ייצוג מקצועי ואישי ללקוחות הנמצאים בהליכים
 								משפטיים בתחום התעבורה – משלב החקירה והייעוץ הראשוני, ועד לדיון
-								בבית המשפט.
+								בבית המשפט. לצד התעבורה, המשרד מלווה גם בזכויות מול ביטוח לאומי
+								ומשרד הביטחון, בתביעות נזיקין ובעניינים אזרחיים.
+							</p>
+							<p className="text-xl font-bold text-[#23494E] mb-6">
+								"קודם כל בן אדם, אחר כך עורך דין."
 							</p>
 							<p className="text-lg text-gray-700 leading-relaxed mb-6">
 								כל תיק זוכה לטיפול מדויק, אחראי ויצירתי, מתוך מטרה להגיע לפתרון
@@ -66,6 +71,11 @@ export default function AboutMeSection() {
 									<span className="text-gray-700">יחס אישי</span>
 								</div>
 							</div>
+							<Link
+								to="/about"
+								className="inline-block mt-8 text-[#C68A3B] font-bold text-lg hover:underline">
+								להכיר אותי יותר ←
+							</Link>
 						</motion.div>
 					</div>
 				</div>
