@@ -6,7 +6,7 @@ import { servicesByCategory } from '../content/services';
 
 export default function Footer() {
 	const traffic = servicesByCategory('traffic');
-	const other = [...servicesByCategory('rights'), ...servicesByCategory('civil')];
+	const other = [...servicesByCategory('rights'), ...servicesByCategory('criminal'), ...servicesByCategory('civil')];
 
 	return (
 		<footer className="bg-[#23494E] text-white pt-12 pb-28 md:pb-10">

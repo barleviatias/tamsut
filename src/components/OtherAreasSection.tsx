@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { servicesByCategory } from '../content/services';
 import { serviceIcons } from './serviceIcons';
 
-const areas = [...servicesByCategory('rights'), ...servicesByCategory('civil')];
+const areas = [...servicesByCategory('rights'), ...servicesByCategory('criminal'), ...servicesByCategory('civil')];
 
 export default function OtherAreasSection() {
 	return (

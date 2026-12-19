@@ -190,6 +190,37 @@ export default function ServicePage() {
 					</section>
 				)}
 
+				{/* Connected areas: how this area interacts with related ones */}
+				{service.connected && (
+					<section aria-labelledby="connected" className="bg-white rounded-2xl shadow-sm p-8 md:p-10">
+						<SectionTitle icon={sectionIcons.facts}>
+							<span id="connected">{service.connected.title}</span>
+						</SectionTitle>
+						<div className="space-y-5 text-xl leading-relaxed text-gray-800 mb-8">
+							{service.connected.text.map((p, i) => (
+								<p key={i}>{p}</p>
+							))}
+						</div>
+						<div className="grid md:grid-cols-2 gap-4">
+							{service.connected.links.map(getService).filter(Boolean).map((c) => {
+								const CIcon = serviceIcons[c!.icon];
+								return (
+									<Link
+										key={c!.slug}
+										to={`/${c!.slug}`}
+										className="flex items-start gap-4 bg-[#F8EFE5] rounded-xl p-6 hover:shadow-md transition-shadow">
+										{CIcon && <CIcon className="w-8 h-8 text-[#C68A3B] shrink-0" aria-hidden="true" />}
+										<span>
+											<span className="block text-xl font-bold text-[#23494E] mb-1">{c!.navTitle}</span>
+											<span className="block text-gray-700">{c!.cardText}</span>
+										</span>
+									</Link>
+								);
+							})}
+						</div>
+					</section>
+				)}
+
 				{/* When to call */}
 				<section aria-labelledby="when" className="bg-white rounded-2xl shadow-sm p-8 md:p-10 border-r-4 border-[#C68A3B]">
 					<SectionTitle icon={sectionIcons.when}>
