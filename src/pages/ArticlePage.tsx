@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BookOpen, CheckCircle, ChevronDown, Star } from 'lucide-react';
 import NotFoundPage from './NotFoundPage';
@@ -20,6 +21,42 @@ import {
 	personSchema,
 } from '../content/schema';
 
+// Floating pill that shows which part of the article the reader is in, and jumps back to the contents.
+function SectionPill({ titles }: { titles: string[] }) {
+	const [current, setCurrent] = useState(-1);
+	useEffect(() => {
+		const onScroll = () => {
+			let idx = -1;
+			titles.forEach((_, i) => {
+				const el = document.getElementById(`part-${i + 1}`);
+				if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) idx = i;
+			});
+			const faq = document.getElementById('faq');
+			if (faq && faq.getBoundingClientRect().top < window.innerHeight * 0.35) idx = -1;
+			setCurrent(idx);
+		};
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	}, [titles]);
+	const visible = current >= 0;
+	return (
+		<a
+			href="#toc"
+			aria-hidden={!visible}
+			tabIndex={visible ? 0 : -1}
+			className={`hidden lg:flex fixed bottom-8 left-1/2 -translate-x-1/2 z-30 items-center gap-3 max-w-xl bg-[#23494E]/95 backdrop-blur text-white rounded-full pl-6 pr-2 py-2 shadow-2xl ring-1 ring-[#C68A3B]/40 transition-all duration-500 ${
+				visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 pointer-events-none'
+			}`}>
+			<span className="flex w-8 h-8 shrink-0 items-center justify-center rounded-full bg-[#C68A3B] text-sm font-bold">
+				{current + 1}
+			</span>
+			<span className="text-sm text-white/60 whitespace-nowrap">מתוך {titles.length}</span>
+			<span className="truncate font-bold">{visible ? titles[current] : ''}</span>
+		</a>
+	);
+}
+
 const formatDate = (iso: string) =>
 	new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -33,6 +70,10 @@ export default function ArticlePage() {
 	const siblings = articlesForService(article.serviceSlug).filter((a) => a.slug !== article.slug);
 	const updated = article.updated ?? article.published;
 	const sectionId = (i: number) => `part-${i + 1}`;
+	const words = [article.summary, ...article.sections.flatMap((s) => [...(s.paragraphs ?? []), ...(s.bullets ?? [])]), ...article.faq.flatMap((f) => [f.q, f.a])]
+		.join(' ')
+		.split(/\s+/).length;
+	const readMinutes = Math.max(2, Math.round(words / 180));
 
 	return (
 		<>
@@ -101,10 +142,13 @@ export default function ArticlePage() {
 						<span>
 							עודכן: <time dateTime={updated}>{formatDate(updated)}</time>
 						</span>
+						<span aria-hidden="true">·</span>
+						<span>{readMinutes} דקות קריאה</span>
 					</p>
 				</div>
 			</section>
 
+			<SectionPill titles={article.sections.map((s) => s.h2)} />
 			<article className="container mx-auto px-4 py-12 md:py-16 max-w-3xl">
 				{/* Short answer first: easy to read, easy for Google and AI to quote */}
 				<div className="bg-white rounded-2xl shadow-sm p-7 md:p-9 border-r-4 border-[#C68A3B] mb-12">
@@ -121,7 +165,7 @@ export default function ArticlePage() {
 
 				{/* Table of contents: jump links (Google can show them as sitelinks) */}
 				<nav aria-labelledby="toc" className="mb-12 bg-[#23494E]/5 rounded-2xl p-6 md:p-8">
-					<p id="toc" className="text-lg font-bold text-[#23494E] mb-3">
+					<p id="toc" className="scroll-mt-32 text-lg font-bold text-[#23494E] mb-3">
 						במאמר הזה
 					</p>
 					<ol className="space-y-2 list-decimal pr-6 text-lg">
