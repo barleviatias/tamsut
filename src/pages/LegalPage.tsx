@@ -1,8 +1,10 @@
+import PageFaq from '../components/PageFaq';
+import { pageFaqs } from '../content/page-faqs';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { business } from '../config/business';
 import { legalPage } from '../content/legal';
-import { breadcrumbSchema } from '../content/schema';
+import { breadcrumbSchema, faqSchema } from '../content/schema';
 
 const UPDATED = '17 בדצמבר 2026';
 
@@ -14,7 +16,7 @@ export default function LegalPage({ slug }: { slug: string }) {
 				title={page.metaTitle}
 				description={page.metaDescription}
 				path={`/${page.slug}`}
-				jsonLd={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: page.title, path: `/${page.slug}` }])]}
+				jsonLd={[faqSchema(pageFaqs[page.slug] ?? []), breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: page.title, path: `/${page.slug}` }])]}
 			/>
 			<div className="container mx-auto px-4 py-14 max-w-3xl">
 				<h1 className="text-4xl md:text-5xl font-bold text-[#23494E] mb-3">{page.title}</h1>
@@ -69,6 +71,7 @@ export default function LegalPage({ slug }: { slug: string }) {
 					</p>
 				</div>
 			</div>
+			<PageFaq faq={pageFaqs[page.slug] ?? []} />
 		</>
 	);
 }

@@ -1,4 +1,7 @@
+import PageFaq from '../components/PageFaq';
+import { pageFaqs } from '../content/page-faqs';
 import SEO from '../components/SEO';
+import { faqSchema } from '../content/schema';
 import { business } from '../config/business';
 
 export default function AccessibilityPage() {
@@ -8,6 +11,7 @@ export default function AccessibilityPage() {
 				title="הצהרת נגישות | תומר תמסות - משרד עורכי דין"
 				description="הצהרת הנגישות של אתר משרד עורכי הדין תומר תמסות: התאמות הנגישות באתר ודרכים לפנות אלינו בנושא נגישות."
 				path="/accessibility"
+				jsonLd={[faqSchema(pageFaqs.accessibility)]}
 			/>
 			<div className="container mx-auto px-4 py-14 max-w-3xl">
 				<h1 className="text-4xl md:text-5xl font-bold text-[#23494E] mb-8">הצהרת נגישות</h1>
@@ -59,6 +63,7 @@ export default function AccessibilityPage() {
 					<p className="text-base text-gray-600">ההצהרה עודכנה בדצמבר 2026.</p>
 				</div>
 			</div>
+			<PageFaq faq={pageFaqs.accessibility} />
 		</>
 	);
 }

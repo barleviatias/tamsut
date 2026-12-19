@@ -1,9 +1,11 @@
+import PageFaq from '../components/PageFaq';
+import { pageFaqs } from '../content/page-faqs';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { serviceIcons } from '../components/serviceIcons';
 import { services } from '../content/services';
 import { articlePath, articles, articlesForService } from '../content/articles';
-import { breadcrumbSchema, officeSchema } from '../content/schema';
+import { breadcrumbSchema, officeSchema, faqSchema } from '../content/schema';
 import { SITE_URL } from '../config/business';
 
 export default function ArticlesIndexPage() {
@@ -29,6 +31,7 @@ export default function ArticlesIndexPage() {
 				jsonLd={[
 					officeSchema,
 					listSchema,
+					faqSchema(pageFaqs.articles),
 					breadcrumbSchema([
 						{ name: 'דף הבית', path: '/' },
 						{ name: 'מאמרים', path: '/articles' },
@@ -84,6 +87,7 @@ export default function ArticlesIndexPage() {
 					);
 				})}
 			</div>
+			<PageFaq faq={pageFaqs.articles} />
 		</>
 	);
 }

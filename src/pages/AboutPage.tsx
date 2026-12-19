@@ -1,10 +1,12 @@
+import PageFaq from '../components/PageFaq';
+import { pageFaqs } from '../content/page-faqs';
 import { Link } from 'react-router-dom';
 import { Briefcase, GraduationCap, Heart, Search, Shield, Scale } from 'lucide-react';
 import SEO from '../components/SEO';
 import { CallButtons } from './ServicePage';
 import { business } from '../config/business';
 import { services } from '../content/services';
-import { breadcrumbSchema, officeSchema, personSchema } from '../content/schema';
+import { breadcrumbSchema, officeSchema, personSchema, faqSchema } from '../content/schema';
 
 const journey = [
 	{
@@ -41,6 +43,7 @@ export default function AboutPage() {
 				jsonLd={[
 					personSchema,
 					officeSchema,
+					faqSchema(pageFaqs.about),
 					breadcrumbSchema([
 						{ name: 'דף הבית', path: '/' },
 						{ name: 'אודות', path: '/about' },
@@ -154,6 +157,7 @@ export default function AboutPage() {
 					</div>
 				</section>
 			</div>
+			<PageFaq faq={pageFaqs.about} />
 		</>
 	);
 }
