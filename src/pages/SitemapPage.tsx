@@ -27,6 +27,7 @@ export default function SitemapPage() {
 					<li><Link className="hover:text-[#C68A3B]" to="/">דף הבית</Link></li>
 					<li><Link className="hover:text-[#C68A3B]" to="/about">אודות</Link></li>
 					<li><Link className="hover:text-[#C68A3B]" to="/articles">כל המאמרים</Link></li>
+					<li><Link className="hover:text-[#C68A3B]" to="/news">מה חדש במשפט</Link></li>
 					<li><Link className="hover:text-[#C68A3B]" to="/accessibility">הצהרת נגישות</Link></li>
 					<li><Link className="hover:text-[#C68A3B]" to="/privacy">מדיניות פרטיות</Link></li>
 					<li><Link className="hover:text-[#C68A3B]" to="/terms">תנאי שימוש</Link></li>

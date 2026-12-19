@@ -175,9 +175,9 @@ function Header() {
 					</Link>
 
 					<nav
-						className="hidden lg:flex items-center gap-5 xl:gap-8 text-base xl:text-[17px] whitespace-nowrap"
+						className="hidden lg:flex items-center gap-4 xl:gap-7 text-base xl:text-[17px] whitespace-nowrap"
 						aria-label="ניווט ראשי">
-						<Link to="/#about" className={navLink}>
+						<Link to="/#about" className={` hidden xl:block`}>
 							{siteText.navigation.vision}
 						</Link>
 						<Dropdown
@@ -194,7 +194,10 @@ function Header() {
 						<Link to="/articles" className={navLink}>
 							מאמרים
 						</Link>
-						<Link to="/#testimonials" className={navLink}>
+						<Link to="/news" className={navLink}>
+							מה חדש במשפט
+						</Link>
+						<Link to="/#testimonials" className={` hidden xl:block`}>
 							המלצות
 						</Link>
 					</nav>
@@ -263,6 +266,9 @@ function Header() {
 							</Link>
 							<Link to="/articles" className="block py-3 border-b border-white/10">
 								מאמרים ומדריכים
+							</Link>
+							<Link to="/news" className="block py-3 border-b border-white/10">
+								מה חדש במשפט
 							</Link>
 							<Link to="/#testimonials" className="block py-3 border-b border-white/10">
 								המלצות

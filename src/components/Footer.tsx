@@ -68,6 +68,11 @@ export default function Footer() {
 									מאמרים ומדריכים
 								</Link>
 							</li>
+							<li>
+								<Link to="/news" className="hover:text-[#C68A3B] transition-colors font-bold">
+									מה חדש במשפט
+								</Link>
+							</li>
 						</ul>
 					</nav>
 
