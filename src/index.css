@@ -56,3 +56,79 @@ body {
     @apply font-bold leading-tight;
   }
 }
+/* ---------- Accessibility ---------- */
+.skip-link {
+  position: absolute;
+  right: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: #C68A3B;
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid #C68A3B;
+  outline-offset: 2px;
+}
+
+html.a11y-contrast body {
+  filter: contrast(1.35);
+}
+html.a11y-contrast .text-gray-600,
+html.a11y-contrast .text-gray-500 {
+  color: #1f2937 !important;
+}
+
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob {
+    animation: none;
+  }
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+}
+
+/* FAQ disclosure marker */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Inner pages: blocks glide up softly as they scroll into view (see ScrollEffects) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Prevent sideways scrolling on phones (entrance animations start off-screen) */
+html,
+body {
+  overflow-x: clip;
+}

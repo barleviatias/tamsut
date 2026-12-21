@@ -26,4 +26,20 @@ Disallow: /
 # Note: SemrushBot and AhrefsBot are useful for SEO analysis, not blocking them
 # They help with backlink analysis and SEO monitoring
 
-Sitemap: https://tamsut-law.co.il/sitemap.xml 
+# AI answer engines and AI search (GEO): welcome to read and cite the site
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Applebot
+User-agent: CCBot
+Allow: /
+
+# Plain-text guides for AI: /llms.txt and /llms-full.txt
+Sitemap: https://tamsut-law.co.il/sitemap.xml

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Scale, Shield, UserCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 export default function AboutMeSection() {
 	return (
@@ -21,7 +22,13 @@ export default function AboutMeSection() {
 							viewport={{ once: true }}
 							transition={{ duration: 0.8 }}>
 							<img
-								src="/assets/images/tomer.jpg"
+								src="/assets/images/tomer-800.webp"
+								srcSet="/assets/images/tomer-400.webp 400w, /assets/images/tomer-800.webp 800w"
+								sizes="(min-width: 768px) 50vw, 100vw"
+								loading="lazy"
+								decoding="async"
+								width="800"
+								height="1114"
 								alt="תומר תמסות"
 								className="w-full h-auto rounded-lg shadow-xl"
 							/>
@@ -39,17 +46,21 @@ export default function AboutMeSection() {
 								עורך הדין תומר תמסות עוסק בייעוץ וייצוג משפטי בתחום דיני
 								התעבורה, עם ניסיון מעשי עשיר והיכרות מעמיקה עם מערכת המשפט. את
 								דרכו החל כחוקר ובוחן תאונות דרכים במסגרת שירותו הצבאי, ובהמשך
-								שימש כתובע משטרתי – תפקיד שהעניק לו יתרון משמעותי בהבנת התהליכים
+								שימש כתובע משטרתי, תפקיד שהעניק לו יתרון משמעותי בהבנת התהליכים
 								המשפטיים משני צדי המתרס.
 							</p>
 							<p className="text-lg text-gray-700 leading-relaxed mb-6">
 								המשרד בהובלתו מעניק ייצוג מקצועי ואישי ללקוחות הנמצאים בהליכים
-								משפטיים בתחום התעבורה – משלב החקירה והייעוץ הראשוני, ועד לדיון
-								בבית המשפט.
+								משפטיים בתחום התעבורה, משלב החקירה והייעוץ הראשוני, ועד לדיון
+								בבית המשפט. לצד התעבורה, המשרד מלווה גם בזכויות מול ביטוח לאומי
+								ומשרד הביטחון, בתביעות נזיקין ובעניינים אזרחיים.
+							</p>
+							<p className="text-xl font-bold text-[#23494E] mb-6">
+								"קודם כל בן אדם, אחר כך עורך דין."
 							</p>
 							<p className="text-lg text-gray-700 leading-relaxed mb-6">
 								כל תיק זוכה לטיפול מדויק, אחראי ויצירתי, מתוך מטרה להגיע לפתרון
-								מיטבי – לא על אוטומט, אלא בהתאמה אישית לצרכים ולנסיבות של כל
+								מיטבי. לא על אוטומט, אלא בהתאמה אישית לצרכים ולנסיבות של כל
 								לקוח
 							</p>
 							<div className="flex flex-wrap gap-4">
@@ -66,6 +77,11 @@ export default function AboutMeSection() {
 									<span className="text-gray-700">יחס אישי</span>
 								</div>
 							</div>
+							<Link
+								to="/about"
+								className="inline-block mt-8 text-[#C68A3B] font-bold text-lg hover:underline">
+								להכיר אותי יותר ←
+							</Link>
 						</motion.div>
 					</div>
 				</div>

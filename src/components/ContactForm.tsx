@@ -287,6 +287,13 @@ export default function ContactForm() {
 									? 'שולח...'
 									: siteText.contactSection.form.submit}
 							</button>
+							<p className="text-sm text-gray-500 text-center">
+								מסירת הפרטים אינה חובה ותלויה בהסכמתך. הם ישמשו לחזרה אליך ולבחינת הפנייה, יישמרו בסודיות במערכת ניהול הפניות של המשרד, ולא יימסרו לאחרים לשיווק. זכויות העיון והתיקון ופרטים נוספים ב{' '}
+								<a href="/privacy" className="underline hover:text-[#C68A3B]">
+									מדיניות הפרטיות
+								</a>
+								. שליחת הטופס אינה יוצרת יחסי עורך דין ולקוח.
+							</p>
 
 							<div className="flex items-center gap-3">
 								<div className="flex-1 h-px bg-gray-300"></div>

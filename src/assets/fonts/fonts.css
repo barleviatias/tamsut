@@ -6,6 +6,8 @@
     font-weight: normal;
     font-style: normal;
     font-display: swap;
+    /* Condensed face: draw it a bit larger so body text reads comfortably */
+    size-adjust: 115%;
 }
 
 @font-face {
@@ -16,14 +18,20 @@
     font-weight: bold;
     font-style: normal;
     font-display: swap;
+    /* Condensed face: draw it a bit larger so body text reads comfortably */
+    size-adjust: 115%;
 }
 
-/* Apply the font to all headings */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: 'DanidinCondensed', sans-serif;
+/* The landing-page font, used across the whole site (Tomer's request) */
+html,
+body,
+button,
+input,
+textarea,
+select {
+    font-family: 'DanidinCondensed', 'Arial', sans-serif;
+}
+
+body {
+    letter-spacing: 0.01em;
 }
