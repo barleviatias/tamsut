@@ -1,4 +1,3 @@
-import { Client } from '@hubspot/api-client';
 import fetch from 'node-fetch';
 
 // Rate limiting store
@@ -18,9 +17,7 @@ interface LeadContact {
 	name: string;
 	phone: string;
 	email?: string;
-	type?: string;
 	details?: string;
-	source?: string;
 }
 
 interface NetlifyEvent {
@@ -126,7 +123,6 @@ exports.handler = async (
 				body: JSON.stringify({ error: 'Invalid JSON payload' }),
 			};
 		}
-		const { action } = payload;
 
 		// Basic request validation
 		if (!payload || typeof payload !== 'object') {
@@ -137,12 +133,6 @@ exports.handler = async (
 			};
 		}
 
-		// HubSpot API configuration
-		const hubspotClient = new Client({
-			accessToken: process.env.VITE_HUBSPOT_ACCESS_TOKEN || '',
-		});
-
-		// Handle different actions
 		// Validate honeypot
 		if (!validateHoneypot(payload)) {
 			return {
@@ -152,59 +142,42 @@ exports.handler = async (
 			};
 		}
 
-		switch (action) {
-			case 'add-lead': {
-				// Verify reCAPTCHA v3
-				if (payload.recaptchaToken) {
-					const recaptchaResult = await verifyRecaptcha(payload.recaptchaToken);
-					if (!recaptchaResult.success) {
-						console.log('reCAPTCHA verification failed:', recaptchaResult);
-						return {
-							statusCode: 400,
-							headers,
-							body: JSON.stringify({
-								error: 'reCAPTCHA verification failed',
-								score: recaptchaResult.score,
-								action: recaptchaResult.action
-							}),
-						};
-					}
-					console.log(`reCAPTCHA verification passed. Score: ${recaptchaResult.score}`);
-				} else {
-					return {
-						statusCode: 400,
-						headers,
-						body: JSON.stringify({ error: 'reCAPTCHA token required' }),
-					};
-				}
-
-				// Validate contact data
-				const validation = validateContactData(payload.contactData);
-				if (!validation.valid) {
-					return {
-						statusCode: 400,
-						headers,
-						body: JSON.stringify({ error: validation.error }),
-					};
-				}
-				return await handleAddLead(payload.contactData, hubspotClient, headers);
-			}
-			case 'update-contact':
-				return await handleUpdateContact(
-					payload.email,
-					payload.data,
-					hubspotClient,
-					headers
-				);
-			default:
-				return {
-					statusCode: 400,
-					headers,
-					body: JSON.stringify({ error: 'Invalid action' }),
-				};
+		// Verify reCAPTCHA v3
+		if (!payload.recaptchaToken) {
+			return {
+				statusCode: 400,
+				headers,
+				body: JSON.stringify({ error: 'reCAPTCHA token required' }),
+			};
 		}
+		const recaptchaResult = await verifyRecaptcha(payload.recaptchaToken);
+		if (!recaptchaResult.success) {
+			console.log('reCAPTCHA verification failed:', recaptchaResult);
+			return {
+				statusCode: 400,
+				headers,
+				body: JSON.stringify({ error: 'reCAPTCHA verification failed' }),
+			};
+		}
+
+		// Validate contact data
+		const validation = validateContactData(payload.contactData);
+		if (!validation.valid) {
+			return {
+				statusCode: 400,
+				headers,
+				body: JSON.stringify({ error: validation.error }),
+			};
+		}
+
+		const sent = await sendLeadEmail(payload.contactData);
+		return {
+			statusCode: sent ? 200 : 502,
+			headers,
+			body: JSON.stringify(sent ? { success: true } : { error: 'Failed to send lead' }),
+		};
 	} catch (error) {
-		console.error('Error in HubSpot API function:', error);
+		console.error('Error in contact form function:', error);
 		return {
 			statusCode: 500,
 			headers,
@@ -243,7 +216,7 @@ function checkRateLimit(clientIP: string): { allowed: boolean; resetTime: number
 // Request validation functions
 function validateContactData(contactData: LeadContact): { valid: boolean; error?: string } {
 	// Check required fields
-	if (!contactData.name || typeof contactData.name !== 'string' || contactData.name.trim().length < 2) {
+	if (!contactData || !contactData.name || typeof contactData.name !== 'string' || contactData.name.trim().length < 2) {
 		return { valid: false, error: 'Invalid or missing name' };
 	}
 
@@ -387,169 +360,34 @@ async function verifyRecaptcha(token: string): Promise<{ success: boolean; score
 	}
 }
 
-async function handleAddLead(
-	contactData: LeadContact,
-	hubspotClient: Client,
-	headers: Record<string, string>
-): Promise<HandlerResponse> {
+// Submits the lead to the Netlify form registered in public/__forms.html.
+// Netlify then emails it to the address set under Forms > Submission notifications.
+async function sendLeadEmail(contactData: LeadContact): Promise<boolean> {
 	try {
-		// Prepare properties for HubSpot contact
-		const properties: Record<string, string> = {
-			firstname: contactData.name.split(' ')[0] || '',
-			lastname: contactData.name.split(' ').slice(1).join(' ') || '',
-			phone: contactData.phone,
-		};
+		const siteUrl = process.env.URL || 'https://tamsut-law.co.il';
+		const name = contactData.name.trim().replace(/\s+/g, ' ').slice(0, 80);
 
-		// Add email if provided, otherwise use placeholder
-		if (contactData.email) {
-			properties.email = contactData.email;
-		} else {
-			// HubSpot requires either email or phone as unique identifier
-			// Use phone as the identifier
-			properties.email = `${contactData.phone.replace(/\D/g, '')}@placeholder.com`;
-		}
-
-		// Create contact in HubSpot
-		const response = await hubspotClient.crm.contacts.basicApi.create({
-			properties: properties,
-			associations: []
+		const response = await fetch(`${siteUrl}/__forms.html`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams({
+				'form-name': 'contact',
+				subject: `ליד חדש מהאתר: ${name}`,
+				name,
+				phone: contactData.phone,
+				email: contactData.email || '',
+				details: contactData.details || '',
+			}).toString(),
+			signal: AbortSignal.timeout(6000),
 		});
 
-		console.log('Contact added to HubSpot successfully:', response);
-
-		// If there are details/message, create a note for this contact
-		if (contactData.details || contactData.source) {
-			try {
-				const noteBody = [];
-				if (contactData.details) {
-					noteBody.push(`הודעה מהלקוח: ${contactData.details}`);
-				}
-				if (contactData.source) {
-					noteBody.push(`מקור: ${contactData.source}`);
-				}
-
-				await hubspotClient.crm.objects.notes.basicApi.create({
-					properties: {
-						hs_note_body: noteBody.join('\n\n'),
-						hs_timestamp: new Date().getTime().toString()
-					},
-					associations: [
-						{
-							to: { id: response.id },
-							types: [
-								{
-									associationCategory: 'HUBSPOT_DEFINED',
-									associationTypeId: 202 // Contact to Note association
-								}
-							]
-						}
-					]
-				});
-				console.log('Note added to contact successfully');
-			} catch (noteError) {
-				console.error('Error adding note (contact was still created):', noteError);
-				// Don't fail the whole request if note creation fails
-			}
+		if (!response.ok) {
+			console.error('Lead email failed, Netlify Forms status:', response.status);
+			return false;
 		}
-
-		return {
-			statusCode: 200,
-			headers,
-			body: JSON.stringify({ success: true }),
-		};
-	} catch (error: any) {
-		// Handle duplicate contact error (contact already exists)
-		if (error?.body?.category === 'CONFLICT') {
-			console.log('Contact already exists in HubSpot, updating instead');
-			// If contact exists, you could update it here
-			return {
-				statusCode: 200,
-				headers,
-				body: JSON.stringify({ success: true, message: 'Contact already exists' }),
-			};
-		}
-
-		console.error('Error adding contact to HubSpot:', error);
-		return {
-			statusCode: 500,
-			headers,
-			body: JSON.stringify({
-				error: error instanceof Error ? error.message : 'Unknown error',
-			}),
-		};
-	}
-}
-
-async function handleUpdateContact(
-	email: string,
-	data: Partial<LeadContact>,
-	hubspotClient: Client,
-	headers: Record<string, string>
-): Promise<HandlerResponse> {
-	try {
-		// Prepare properties for update
-		const properties: Record<string, string> = {};
-
-		if (data.name) {
-			properties.firstname = data.name.split(' ')[0] || '';
-			properties.lastname = data.name.split(' ').slice(1).join(' ') || '';
-		}
-
-		if (data.phone) {
-			properties.phone = data.phone;
-		}
-
-		if (data.type) {
-			properties.contact_type = data.type;
-		}
-
-		if (data.details) {
-			properties.message = data.details;
-		}
-
-		// Search for contact by email first
-		const searchResponse = await hubspotClient.crm.contacts.searchApi.doSearch({
-			filterGroups: [{
-				filters: [{
-					propertyName: 'email',
-					operator: 'EQ',
-					value: email
-				}]
-			}],
-			properties: ['email'],
-			limit: 1
-		});
-
-		if (searchResponse.results && searchResponse.results.length > 0) {
-			const contactId = searchResponse.results[0].id;
-
-			// Update the contact
-			await hubspotClient.crm.contacts.basicApi.update(contactId, {
-				properties: properties
-			});
-
-			console.log('Contact updated in HubSpot successfully');
-
-			return {
-				statusCode: 200,
-				headers,
-				body: JSON.stringify({ success: true }),
-			};
-		} else {
-			return {
-				statusCode: 404,
-				headers,
-				body: JSON.stringify({ error: 'Contact not found' }),
-			};
-		}
+		return true;
 	} catch (error) {
-		console.error('Error updating contact in HubSpot:', error);
-		return {
-			statusCode: 500,
-			headers,
-			body: JSON.stringify({
-				error: error instanceof Error ? error.message : 'Unknown error',
-			}),
-		};
+		console.error('Lead email failed:', error);
+		return false;
 	}
 }
