@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>טופס צור קשר</title>
+	</head>
+	<body>
+		<!-- Read by Netlify at deploy time to register the "contact" form.
+		     Submissions are posted here by netlify/functions/contact-form.ts after the
+		     spam checks. Field names must match the ones sent there. -->
+		<form name="contact" method="POST" data-netlify="true" hidden>
+			<input type="hidden" name="form-name" value="contact" />
+			<input type="hidden" name="subject" value="ליד חדש מהאתר" />
+			<input type="text" name="name" />
+			<input type="tel" name="phone" />
+			<input type="email" name="email" />
+			<textarea name="details"></textarea>
+		</form>
+	</body>
+</html>

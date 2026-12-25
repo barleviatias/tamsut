@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { siteText, env } from '../config';
-import { addLeadToHubSpot, LeadContact } from '../services/hubspotService';
+import { sendLead, LeadContact } from '../services/leadService';
 import {
 	trackFormSubmission,
 	trackContactAttempt,
@@ -82,11 +82,9 @@ export default function ContactForm() {
 				phone: formData.phone,
 				email: formData.email,
 				details: formData.details,
-				source: 'website-contact-form',
 			};
 
-			// Send the lead to HubSpot
-			const success = await addLeadToHubSpot(leadData, recaptchaToken);
+			const success = await sendLead(leadData, recaptchaToken);
 
 			if (success) {
 				// Track successful form submission
@@ -120,7 +118,7 @@ export default function ContactForm() {
 
 				// No need to reset reCAPTCHA v3 (invisible)
 			} else {
-				throw new Error('Failed to add contact to HubSpot');
+				throw new Error('Failed to send lead');
 			}
 		} catch (error) {
 			console.error('Form submission error:', error);
@@ -288,7 +286,7 @@ export default function ContactForm() {
 									: siteText.contactSection.form.submit}
 							</button>
 							<p className="text-sm text-gray-500 text-center">
-								מסירת הפרטים אינה חובה ותלויה בהסכמתך. הם ישמשו לחזרה אליך ולבחינת הפנייה, יישמרו בסודיות במערכת ניהול הפניות של המשרד, ולא יימסרו לאחרים לשיווק. זכויות העיון והתיקון ופרטים נוספים ב{' '}
+								מסירת הפרטים אינה חובה ותלויה בהסכמתך. הם ישמשו לחזרה אליך ולבחינת הפנייה, יישמרו בסודיות במערכות המשרד, ולא יימסרו לאחרים לשיווק. זכויות העיון והתיקון ופרטים נוספים ב{' '}
 								<a href="/privacy" className="underline hover:text-[#C68A3B]">
 									מדיניות הפרטיות
 								</a>
