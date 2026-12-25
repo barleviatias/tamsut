@@ -4,6 +4,7 @@ import { rightsArticles } from './rights';
 import { civilArticles } from './civil';
 import { privacyArticles } from './privacy';
 import { criminalArticles } from './criminal';
+import { monthlyArticles202612 } from './monthly-2026-12';
 import { mainExpansions } from './expansions-main';
 import { otherExpansions } from './expansions-other';
 import { voices } from './voices';
@@ -29,7 +30,7 @@ const expand = (a: Article): Article => {
 
 export type { Article } from './types';
 
-export const articles: Article[] = [...trafficArticles, ...rightsArticles, ...civilArticles, ...privacyArticles, ...criminalArticles].map(expand);
+export const articles: Article[] = [...trafficArticles, ...rightsArticles, ...civilArticles, ...privacyArticles, ...criminalArticles, ...monthlyArticles202612].map(expand);
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 

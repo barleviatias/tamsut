@@ -31,7 +31,7 @@ export default function NewsPostPage() {
 		image: `${SITE_URL}/og-tomer.jpg`,
 		author: { '@type': 'Person', name: 'עו"ד תומר תמסות', url: `${SITE_URL}/about` },
 		publisher: { '@type': 'LegalService', name: 'תומר תמסות - משרד עורכי דין', url: SITE_URL },
-		citation: post.items.flatMap((it) => it.sources.map((s) => s.url)),
+		citation: post.items.flatMap((it) => it.sources.flatMap((s) => (s.url ? [s.url] : []))),
 	};
 
 	return (
@@ -87,14 +87,35 @@ export default function NewsPostPage() {
 									<p key={p}>{p}</p>
 								))}
 							</div>
+							{it.sections?.map((s) => (
+								<div key={s.h3} className="mt-8">
+									<h3 className="text-xl md:text-2xl font-bold text-[#23494E] mb-3">{s.h3}</h3>
+									<div className="space-y-4">
+										{s.paragraphs?.map((p) => (
+											<p key={p}>{p}</p>
+										))}
+									</div>
+									{s.bullets && (
+										<ul className="mt-4 list-disc pr-6 space-y-2 marker:text-[#C68A3B]">
+											{s.bullets.map((b) => (
+												<li key={b}>{b}</li>
+											))}
+										</ul>
+									)}
+								</div>
+							))}
 							<p className="mt-4 text-base text-gray-600">
 								מקור:{' '}
 								{it.sources.map((s, j) => (
-									<span key={s.url}>
+									<span key={s.name}>
 										{j > 0 && ', '}
-										<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C68A3B]">
-											{s.name}
-										</a>
+										{s.url ? (
+											<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C68A3B]">
+												{s.name}
+											</a>
+										) : (
+											s.name
+										)}
 									</span>
 								))}
 							</p>

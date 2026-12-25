@@ -5,8 +5,10 @@ export interface NewsItem {
 	serviceSlug?: string;
 	/** Our own summary: what happened and why it matters to the reader. Never copied text. */
 	paragraphs: string[];
-	/** Where we read about it. Always cite at least one source. */
-	sources: { name: string; url: string }[];
+	/** Optional sub-sections for a longer analysis item (e.g. "מה קרה", "מה קבע בית המשפט"). */
+	sections?: { h3: string; paragraphs?: string[]; bullets?: string[] }[];
+	/** Where we read about it. Always cite at least one source; url is optional for a ruling cited by number. */
+	sources: { name: string; url?: string }[];
 }
 
 export interface NewsPost {
